@@ -19,7 +19,7 @@ setup(
     maintainer='Mohammad S. Alzyout',
     maintainer_email='TODO@example.com',
     description='First ROS 2 programs, with the turtle simulator.',
-    license='TODO',
+    license='Apache-2.0',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [

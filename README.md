@@ -34,4 +34,5 @@ python3 -m pytest
 
 ## License
 
-Not chosen yet.
+Copyright 2026 Mohammad S. Alzyout. Licensed under the [Apache License 2.0](LICENSE): you may use, change and share this code, if you keep the
+copyright and license notices.
