@@ -1,0 +1,44 @@
+# Runs your exercises on an empty Ubuntu 24.04 with ROS 2 Jazzy, each time you push.
+# To see your score: open the Actions tab on GitHub, and click the newest run.
+name: Score
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    container: ros:jazzy
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+        with:
+          path: src/octagon-ros2-tutorials
+
+      - name: Install the turtle simulator
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ros-jazzy-turtlesim python3-pytest
+
+      - name: Build
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build
+
+      - name: Test
+        run: |
+          source install/setup.bash
+          cd src/octagon-ros2-tutorials/turtle_basics
+          python3 -m pytest -rs

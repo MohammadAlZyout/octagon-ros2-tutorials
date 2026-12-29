@@ -1,0 +1,37 @@
+# ROS 2 from scratch
+
+Learn ROS 2 step by step, first with a turtle on your screen and later with a simulated robot called Octagon. You don't need a robot or any
+ROS experience.
+
+**You need:** a computer that can run Ubuntu 24.04, a little Python (functions and classes), and basic math (angles, x and y).
+
+## Lessons
+
+| Lesson | You learn | Exercise |
+|---|---|---|
+| [0. What we will build](lessons/00_what_we_build.md) | What ROS 2 is for | |
+| [1. Install Ubuntu and ROS 2](lessons/01_setup.md) | From Windows to "Hello World" | |
+| [2. Nodes and topics](lessons/02_nodes_and_topics.md) | How programs talk to each other | |
+| [3. Your first publisher](lessons/03_publisher.md) | Make the turtle drive a circle | `figure_eight.py` |
+| [4. Your first subscriber](lessons/04_subscriber.md) | React to where the turtle is | `distance_meter.py` |
+| [5. Services, parameters, launch files](lessons/05_services_parameters_launch.md) | Start and change everything with one command | `small_circle.launch.py` |
+
+Part 2 will use a robot with a lidar and a camera, and part 3 will draw maps.
+
+## Get your score automatically
+
+1. Click **Use this template > Create a new repository** at the top of this page. Now you have your own copy. Keep it **Public**, because
+   GitHub then runs your tests for free.
+2. Do an exercise, and push it to your copy.
+3. Open the **Actions** tab of your copy and click the newest run. After a minute or two you see, for example, `figure_eight: 6/8`.
+
+Try as often as you like. The same check runs on your computer:
+
+```bash
+cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics
+python3 -m pytest
+```
+
+## License
+
+Not chosen yet.
