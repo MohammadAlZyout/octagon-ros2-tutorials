@@ -1,4 +1,4 @@
-# 5. Services, parameters and launch files
+# 6. Services, parameters and launch files
 
 | | Use it for | Example |
 |---|---|---|
@@ -57,3 +57,5 @@ python3 -m pytest -k small_circle
 This test starts your launch file for real and measures what the turtle does.
 
 **That was part 1.** You know nodes, topics, services, parameters and launch files. A real robot uses the same five ideas.
+
+Next, in part 2: [a robot in simulation](07_robot_in_simulation.md).

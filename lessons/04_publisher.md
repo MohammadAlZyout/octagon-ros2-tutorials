@@ -1,24 +1,22 @@
-# 3. Your first publisher
+# 4. Your first publisher
 
 In lesson 2 you typed a message by hand. Now a program sends it, ten times a second.
 
-## Get the code
+## Build the code
 
-First make your own copy with **Use this template** ([how](../README.md#get-your-score-automatically)). Name it `octagon-ros2-tutorials`. Then, with
-your GitHub name:
+You downloaded it in [lesson 3](03_vscode_and_github.md). Now ROS 2 must learn about it:
 
 ```bash
-sudo apt install -y gh && gh auth login      # first time only: GitHub.com, HTTPS, Yes, web browser
-cd ~/ros2_ws/src
-gh repo clone <your-name>/octagon-ros2-tutorials
 cd ~/ros2_ws && colcon build --symlink-install
 ```
 
-**You should see** `Summary: 1 package finished`, or more if you have other packages. Open a new terminal, so it finds the package.
+**You should see** a `Summary` line without the word `failed`. Then open a new terminal, so it finds the packages. Always build in `~/ros2_ws`.
 
 A **package** is a folder with your programs and two files about them: `package.xml` says what it needs, and `setup.py` lists its commands.
 
 ## Run it
+
+Open the folder in VS Code (`code .`), and open two terminals there.
 
 ```bash
 ros2 run turtlesim turtlesim_node        # terminal 1
@@ -45,7 +43,7 @@ The size of the circle is speed divided by turning: 2.0 / 1.0 gives a radius of 
 
 Write a program that drives one full circle to the left, then one to the right, and so on.
 
-1. Copy `circle.py` to `figure_eight.py`, in the same folder. Change the class name and the node name.
+1. In the Explorer, copy `circle.py`, paste it in the same folder, and rename it to `figure_eight.py`. Change the class name and the node name.
 2. Replace `circle_command()` with a function `command_at(seconds)`. It gets the seconds since the start and returns a `Twist`. Forward speed is
    always 2.0. Turning is 1.0 for the left circle and -1.0 for the right circle.
 3. In the node, use the time since the start.
@@ -61,9 +59,9 @@ Write a program that drives one full circle to the left, then one to the right, 
 ```bash
 cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics
 python3 -m pytest -k figure_eight        # your score
-git add . && git commit -m "Add figure eight" && git push
 ```
 
-If Git asks who you are, follow the two commands it prints. Then look at the **Actions** tab on GitHub.
+Then open Source Control in VS Code: write a message, **Commit**, and **Sync Changes** ([how](03_vscode_and_github.md#5-send-in-your-first-change)). Look at the
+**Actions** tab on GitHub.
 
-Next: [your first subscriber](04_subscriber.md).
+Next: [your first subscriber](05_subscriber.md).

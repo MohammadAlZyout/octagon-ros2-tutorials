@@ -50,7 +50,7 @@ def test_circle_launch():
 
 
 def test_small_circle():
-    """Exercise of lesson 5: speed 1 and turn 2."""
+    """Exercise of lesson 6: speed 1 and turn 2."""
     file = LAUNCH / 'small_circle.launch.py'
     if not file.exists():
         pytest.skip('small_circle.launch.py does not exist yet')

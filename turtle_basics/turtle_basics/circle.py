@@ -1,4 +1,4 @@
-"""Lesson 3: make the turtle drive in a circle.
+"""Lesson 4: make the turtle drive in a circle.
 
     ros2 run turtle_basics circle
 """

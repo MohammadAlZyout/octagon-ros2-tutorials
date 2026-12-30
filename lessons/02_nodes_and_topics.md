@@ -52,4 +52,4 @@ Start the keyboard node again, then run `rqt_graph`. Choose **Nodes/Topics (acti
 Make the turtle drive **backward and to the right** with one `ros2 topic pub` command. Which two numbers must be negative? Try it and see
 whether you were right.
 
-Next: [your first publisher](03_publisher.md).
+Next: [VS Code and GitHub](03_vscode_and_github.md).
