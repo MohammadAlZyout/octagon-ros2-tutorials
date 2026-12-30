@@ -16,9 +16,9 @@ Don't use the version from the App Center. It is a *snap*, and in its terminal, 
 
 ## 2. Make your own copy on GitHub
 
-1. Make a free account on [github.com](https://github.com).
+1. No GitHub account yet? [Make one first](github_account.md). It is free, and the page shows every step.
 2. Open [this repository](https://github.com/MohammadAlZyout/octagon-ros2-tutorials) and click **Use this template > Create a new repository**.
-3. Name it `octagon-ros2-tutorials`, keep it **Public**, and click the green button. GitHub tests public repositories for free.
+3. Name it `octagon-ros2-tutorials`, check that it says **Public**, and click the green button. GitHub tests public repositories for free.
 
 ## 3. Download your copy
 
@@ -60,7 +60,7 @@ Text too small? **Ctrl and +** makes everything larger.
 ## 5. Send in your first change
 
 Once on each computer, tell Git who you are. Everyone can see this in a public repository. To hide your email address, use the
-`noreply` address from GitHub's [email settings](https://github.com/settings/emails).
+`noreply` address from GitHub's [email settings](https://github.com/settings/emails) ([how to find it](github_account.md#3-hide-your-email-address)).
 
 ```bash
 git config --global user.name "Your Name"
