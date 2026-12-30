@@ -32,6 +32,8 @@ button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:13px 14px
 #linkedin{background:#0a66c2}#facebook{background:#1460d1}
 button.plain{background:transparent;color:var(--link);border:1px solid var(--line)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffc72c;outline-offset:2px}
+#how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 28px;margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+#how h2{font-size:1rem;margin:0 0 6px}#how ol{margin:0;padding-inline-start:22px;color:var(--soft)}#how li{margin:0 0 6px}
 #say{min-height:1.6em;margin:14px 0 0;color:var(--ink);font-weight:600}
 </style>
 </head>
@@ -54,6 +56,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
     <button type="button" id="copy" class="plain" data-t="copy"></button>
   </div>
   <div id="say" role="status"></div>
+  <div id="how">
+    <section><h2>LinkedIn</h2><ol data-steps="stepsLinkedin"></ol></section>
+    <section><h2>Facebook</h2><ol data-steps="stepsFacebook"></ol></section>
+  </div>
 </form>
 </main>
 <script>
@@ -68,6 +74,8 @@ const T = {
     save: 'Save the picture', copy: 'Copy the text',
     copied: 'Text copied.', opened: s => `Text copied. If the ${s} post is empty, press Ctrl+V. Then post it.`,
     manual: 'Your browser did not allow copying. The text is selected: press Ctrl+C.',
+    stepsLinkedin: ['Click "Post on LinkedIn".', 'Check the text, then press Post.'],
+    stepsFacebook: ['Click "Post on Facebook".', 'Click in the text field and press Ctrl+V.', 'Check the text and the picture, then post it.'],
     card: 'ROS 2 from scratch', work: 'My work', course: 'The free course', hard: 'The hardest part for me was: ...',
     options: {
       progress: (d, t) => [`${d} of ${t} exercises solved`, `I solved ${d} of ${t} exercises in the free course "ROS 2 from scratch".`],
@@ -84,6 +92,8 @@ const T = {
     save: 'احفظ الصورة', copy: 'انسخ النص',
     copied: 'تم نسخ النص.', opened: s => `تم نسخ النص. إذا كان المنشور على ${s} فارغًا، اضغط Ctrl+V ثم انشره.`,
     manual: 'لم يسمح المتصفح بالنسخ. النص محدد الآن: اضغط Ctrl+C.',
+    stepsLinkedin: ['انقر على «انشر على LinkedIn».', 'راجع النص، ثم اضغط زر النشر.'],
+    stepsFacebook: ['انقر على «انشر على Facebook».', 'انقر داخل خانة النص واضغط Ctrl+V.', 'راجع النص والصورة، ثم انشر.'],
     card: 'ROS 2 من الصفر', work: 'عملي', course: 'الدورة المجانية', hard: 'أصعب جزء بالنسبة لي كان: ...',
     options: {
       progress: (d, t) => [`عدد التمارين المحلولة: ${d}\u00a0من\u00a0${t}`, `حللت ${d} من ${t} من تمارين الدورة المجانية "ROS 2 من الصفر".`],
@@ -131,6 +141,9 @@ function draw() {
 function show() {
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[lang][e.dataset.t]; });
+  document.querySelectorAll('[data-steps]').forEach(e => {
+    e.replaceChildren(...T[lang][e.dataset.steps].map(s => Object.assign(document.createElement('li'), { textContent: s })));
+  });
   document.querySelector(`[name=lang][value=${lang}]`).checked = true;
   const before = $('what').value; $('what').replaceChildren();
   for (const [key, make] of Object.entries(T[lang].options)) {
