@@ -2,14 +2,15 @@
 
 You need no ROS experience. At the end, two ROS 2 programs talk to each other on your computer.
 
-**How well tested is this?** I followed an earlier version of these steps on a Lenovo Legion 5 with Windows. This version has not been run
-from start to finish on an empty computer yet.
+**How well tested is this?** In December 2026, steps 3 to 6 were run from start to finish on an empty virtual computer, with Ubuntu 24.04.5
+and Secure Boot on. Its disk was laid out like a Windows disk, but held no real Windows. An earlier version of all steps was used on a Lenovo Legion 5 with Windows.
 
 **Back up your files first.** Steps 1 to 4 change your disk. Already have Ubuntu 24.04? Go to step 5.
 
 ## 1. Prepare Windows
 
-1. **Turn off disk encryption.** Go to Settings > Privacy & security > Device encryption, switch it off, and wait until it finishes.
+1. **Turn off disk encryption.** Go to Settings > Privacy & security > Device encryption, save your recovery key, then switch it off, and wait until it finishes.
+   No such page? Search Windows for *BitLocker*.
    If you skip this, Windows may ask for a recovery key and lock you out. On a work or school computer, ask the owner first.
 2. **Turn off fast startup.** Press Win + R and run `powercfg.cpl`. Click *Choose what the power buttons do*, then *Change settings
    that are currently unavailable*, untick *Turn on fast startup*, and save.
@@ -29,15 +30,20 @@ Everything on the USB stick will be erased. It must hold at least 8 GB.
 
 The keys below are for Lenovo Legion laptops. For another computer, search for its name and "boot menu key".
 
-1. Restart and press **F2** repeatedly to open the BIOS. Under *Security*, set *Secure Boot* to *Disabled*. Press **F10** to save.
-2. As it restarts, press **F12** repeatedly, and choose the USB stick.
+1. Leave the stick in the computer and restart. Press **F12** repeatedly, and choose the USB stick. (Often **F9** on HP.)
+2. Ubuntu works with *Secure Boot* on. Only if your computer refuses the stick: press **F2** while it starts, set *Secure Boot* to *Disabled* under
+   *Security*, and press **F10** to save.
 
 ## 4. Install Ubuntu
 
-1. Choose *Try or Install Ubuntu*, then *Interactive installation*, then *Expanded selection*.
-2. Tick *Install third-party software for graphics and Wi-Fi hardware*.
+1. Choose *Try or Install Ubuntu*. Choose your language and keyboard, and connect to the internet. You can skip the installer update. Then
+   choose *Install Ubuntu*, *Interactive installation* and *Default selection*.
+2. Tick *Install third-party software for graphics and Wi-Fi hardware*, and the box for media formats.
 3. Choose ***Install Ubuntu alongside Windows***. Do **not** choose *Erase disk*: it deletes Windows and your files.
+   No *alongside*? Close the installer. Usually the encryption is still on, or there is no unallocated space. Go back to step 1.
 4. Finish, remove the USB stick, and restart. A menu now lets you choose Ubuntu or Windows.
+5. Only if the installer asked for a Secure Boot password: a blue page appears. Press any key within ten seconds, then choose *Enroll MOK*,
+   *Continue*, *Yes*, type that password, and reboot.
 
 **You should see:** `lsb_release -d` in a terminal (Ctrl + Alt + T) prints `Ubuntu 24.04` and a number.
 
@@ -50,6 +56,8 @@ sudo apt update && sudo apt upgrade -y
 sudo apt install -y software-properties-common curl git
 sudo add-apt-repository -y universe
 ```
+
+**Does Ubuntu offer an upgrade to 26.04? Click *Don't Upgrade*.** ROS 2 Jazzy is made for 24.04.
 
 Tell Ubuntu where to find ROS 2:
 
@@ -70,21 +78,14 @@ Load ROS 2 in every new terminal, and make a **workspace**, the folder for your 
 
 ```bash
 cat >> ~/.bashrc <<'EOF'
-
-# --- ROS: Noetic inside a container, Jazzy outside ---
-if [ -f /.dockerenv ] || [ -f /run/.containerenv ]; then
-    unset ROS_DISTRO AMENT_PREFIX_PATH COLCON_PREFIX_PATH CMAKE_PREFIX_PATH PYTHONPATH LD_LIBRARY_PATH
-    if [ -f /opt/ros/noetic/setup.bash ]; then source /opt/ros/noetic/setup.bash; fi
-else
-    if [ -f /opt/ros/jazzy/setup.bash ]; then source /opt/ros/jazzy/setup.bash; fi
-    if [ -f ~/ros2_ws/install/setup.bash ]; then source ~/ros2_ws/install/setup.bash; fi
-    export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST   # keep ROS messages on this computer
-fi
+if [ -f /opt/ros/jazzy/setup.bash ]; then source /opt/ros/jazzy/setup.bash; fi
+if [ -f ~/ros2_ws/install/setup.bash ]; then source ~/ros2_ws/install/setup.bash; fi
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
 EOF
 mkdir -p ~/ros2_ws/src
 ```
 
-Run that block only once. The first half does nothing unless you also do step 7.
+Run that block only once. Its third line keeps ROS messages on your own computer.
 
 ## 6. Test ROS 2
 
@@ -96,6 +97,12 @@ Close the terminal and open two new ones.
 | 2 | `ros2 run demo_nodes_py listener` | `I heard: [Hello World: 1]` |
 
 Stop both with Ctrl + C. **ROS 2 is ready.** Continue with [lesson 2](02_nodes_and_topics.md).
+
+### If it does not work
+
+- **Windows shows the wrong time after you used Ubuntu:** run `timedatectl set-local-rtc 1` once in Ubuntu.
+- **`ros2: command not found`:** open a new terminal, and check the last block of step 5.
+- **Windows is missing in the start menu:** your files are still there. Press the boot menu key and choose *Windows Boot Manager*.
 
 ## 7. Optional: ROS 1 on the same computer
 
@@ -110,6 +117,18 @@ sudo usermod -aG docker $USER
 newgrp docker
 distrobox create --name ros1 --image ubuntu:20.04
 distrobox enter ros1
+```
+
+Your container shares your home folder, so tell it to load ROS 1 instead of ROS 2. Run this once, on your normal system.
+The container may then print one harmless `not found` line about Jazzy when it opens.
+
+```bash
+cat >> ~/.bashrc <<'EOF'
+if [ -f /.dockerenv ] || [ -f /run/.containerenv ]; then
+    unset ROS_DISTRO AMENT_PREFIX_PATH COLCON_PREFIX_PATH CMAKE_PREFIX_PATH PYTHONPATH LD_LIBRARY_PATH
+    if [ -f /opt/ros/noetic/setup.bash ]; then source /opt/ros/noetic/setup.bash; fi
+fi
+EOF
 ```
 
 The `docker` group gives your user full control of the computer, so use it only on your own machine. The first `enter` takes a few
