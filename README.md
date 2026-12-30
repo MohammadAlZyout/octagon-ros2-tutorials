@@ -3,7 +3,7 @@
 Learn ROS 2 step by step, first with a turtle on your screen and later with a simulated robot called Octagon. You don't need a robot or any
 ROS experience.
 
-**You need:** a computer that can run Ubuntu 24.04, a little Python (functions and classes), and basic math (angles, x and y).
+**You need:** a computer that can run Ubuntu 24.04, and basic math (angles, x and y). New to Python? There is a [short lesson](lessons/python_basics.md) for it.
 
 ## Lessons
 
@@ -15,6 +15,7 @@ ROS experience.
 | [1. Install Ubuntu and ROS 2](lessons/01_setup.md) | From Windows to "Hello World" | |
 | [2. Nodes and topics](lessons/02_nodes_and_topics.md) | How programs talk to each other | |
 | [3. VS Code and GitHub](lessons/03_vscode_and_github.md) | Your editor, and how to send in your work | |
+| [Python for robots](lessons/python_basics.md) | The Python you need. Skip it if you know lists, functions and classes | `python_basics`: four programs and four bugs |
 | [4. Your first publisher](lessons/04_publisher.md) | Make the turtle drive a circle | `figure_eight.py` |
 | [5. Your first subscriber](lessons/05_subscriber.md) | React to where the turtle is | `distance_meter.py` |
 | [6. Services, parameters, launch files](lessons/06_services_parameters_launch.md) | Start and change everything with one command | `small_circle.launch.py` |
@@ -43,7 +44,7 @@ The same page has a link to share your progress on LinkedIn or Facebook, in Engl
 
 There are no deadlines: start any time, and try as often as you like. New lessons come into your copy with **Actions > Get new lessons > Run workflow**.
 
-The same check runs on your computer, in the folder `turtle_basics` or `robot_basics`:
+The same check runs on your computer, in the folder `python_basics`, `turtle_basics` or `robot_basics`:
 
 ```bash
 cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics

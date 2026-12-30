@@ -88,7 +88,7 @@ does both: first pull, then push.
 ## 6. See your score
 
 Open your copy on GitHub, choose the **Actions** tab, and click the newest run. After a few minutes it shows every exercise. Now they all say
-`not started`. You change that in the next lesson.
+`not started`. You change that in the next lessons.
 
 ## 7. Get new lessons later
 
@@ -103,4 +103,4 @@ There are no dates and no deadlines. Start whenever you like: the lessons, the e
 - **`rejected ... fetch first`:** GitHub has something your computer does not have. Run `git pull`, and push again.
 - **`code: command not found`:** VS Code is not installed yet. Go back to step 1.
 
-Next: [your first publisher](04_publisher.md).
+Next: [Python for robots](python_basics.md). You already know Python? Go to [your first publisher](04_publisher.md).
