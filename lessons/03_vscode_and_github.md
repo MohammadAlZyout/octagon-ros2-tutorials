@@ -40,8 +40,15 @@ code .
 
 The dot means "this folder". Always start VS Code like this, from a terminal: then it knows ROS 2.
 
-- **Do you trust the authors?** Choose *Yes, I trust the authors*. It is your own copy.
-- **Install the recommended extension?** Choose *Install*. That is the Python extension.
+The first time, VS Code asks a few questions:
+
+1. **Welcome to VS Code:** click *Continue without Signing In*, choose a theme, and click *Get Started*.
+2. **Restricted Mode** (a bar at the top): click *Manage*, then *Trust*. It is your own copy. Until then, VS Code runs nothing in it.
+3. **Install the recommended 'Python' extension?** Click *Install*. An extension adds a feature to VS Code. This one colors, checks and completes
+   Python. You find all others behind the **Extensions** button at the left (Ctrl+Shift+X).
+4. A **Chat** panel at the right: close it with the X. You don't need it here.
+
+Text too small? **Ctrl and +** makes everything larger.
 
 | Part | Open it with | Use it to |
 |---|---|---|
@@ -64,8 +71,8 @@ Now make a file and send it in:
 
 1. In the Explorer, click **New File** and name it `my_notes.md`. Write one sentence in it, and save.
 2. Open Source Control. Your file is listed there, with a **U**: Git does not know it yet.
-3. Write a short message, for example `Add my notes`, and click **Commit**. If it asks to stage all changes, choose **Yes**.
-4. Click **Sync Changes**. The first time, VS Code asks you to sign in to GitHub: choose **Allow**, and follow the browser.
+3. Write a short message, for example `Add my notes`, and click **Commit**. If it asks to stage all changes, choose **Always**.
+4. Click **Sync Changes**, and then **OK, Don't Show Again**. The first time, VS Code asks you to sign in to GitHub: choose **Allow**, and follow the browser.
 
 The same in a terminal:
 
@@ -75,11 +82,25 @@ git commit -m "Add my notes"
 git push
 ```
 
-**Commit** saves a step on your computer. **Push** (or Sync) sends it to GitHub.
+**Commit** saves a step on your computer. **Push** sends it to GitHub. **Pull** brings changes from GitHub to your computer (`git pull`). **Sync Changes**
+does both: first pull, then push.
 
 ## 6. See your score
 
 Open your copy on GitHub, choose the **Actions** tab, and click the newest run. After a few minutes it shows every exercise. Now they all say
 `not started`. You change that in the next lesson.
+
+## 7. Get new lessons later
+
+New lessons appear in the original repository, not in your copy. To bring them over, open your copy on GitHub, and choose **Actions > Get new
+lessons > Run workflow**. Then click **Sync Changes** in VS Code. Your own programs stay as they are.
+
+There are no dates and no deadlines. Start whenever you like: the lessons, the exercises and the scores are the same for everyone.
+
+### If it does not work
+
+- **`Author identity unknown`:** do the two `git config` lines above.
+- **`rejected ... fetch first`:** GitHub has something your computer does not have. Run `git pull`, and push again.
+- **`code: command not found`:** VS Code is not installed yet. Go back to step 1.
 
 Next: [your first publisher](04_publisher.md).

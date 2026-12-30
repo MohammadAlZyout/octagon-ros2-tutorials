@@ -14,6 +14,60 @@ cd ~/ros2_ws && colcon build --symlink-install
 
 A **package** is a folder with your programs and two files about them: `package.xml` says what it needs, and `setup.py` lists its commands.
 
+## Make your own package
+
+In a terminal in VS Code:
+
+```bash
+cd ~/ros2_ws/src/octagon-ros2-tutorials
+ros2 pkg create --build-type ament_python --license Apache-2.0 --node-name hello my_package
+cd ~/ros2_ws && colcon build --symlink-install
+ros2 run my_package hello
+```
+
+**You should see** `Package 'my_package' not found`. That is no accident: this terminal was opened before the build, so it does not know the new
+package. Open a new terminal with **+**, and run the last line again. Now it says `Hi from my_package.`
+
+**Add a second program.** In the Explorer, right-click the inner `my_package` folder, choose **New File**, and name it `counter.py`:
+
+```python
+"""Count upward, once a second."""
+import rclpy
+from rclpy.node import Node
+
+
+class Counter(Node):
+    """A node with one timer."""
+
+    def __init__(self):
+        super().__init__('counter')
+        self.count = 0
+        self.create_timer(1.0, self.on_timer)
+
+    def on_timer(self):
+        """Run once a second."""
+        self.count += 1
+        self.get_logger().info(f'Count: {self.count}')
+
+
+def main():
+    """Start the node."""
+    rclpy.init()
+    rclpy.spin(Counter())
+```
+
+Save it, and run `ros2 run my_package counter`. **You should see** `No executable found`: ROS 2 knows the package, but not the new command. Add
+the command to `setup.py`. Mind the comma after the first line:
+
+```python
+        'console_scripts': [
+            'hello = my_package.hello:main',
+            'counter = my_package.counter:main',
+        ],
+```
+
+Build again, and run it again. Now it counts. Stop it with Ctrl+C. The long text that follows ends with `KeyboardInterrupt`: that is only your Ctrl+C.
+
 ## Run it
 
 Open the folder in VS Code (`code .`), and open two terminals there.

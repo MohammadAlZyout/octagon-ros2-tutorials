@@ -14,6 +14,30 @@ This downloads several hundred megabytes. Then open a new terminal.
 
 *Did you make your copy before January 2027? Then it has no `octagon_sim` folder yet. Make a new copy, as in [lesson 3](03_vscode_and_github.md).*
 
+## Look around in Gazebo
+
+```bash
+gz sim shapes.sdf
+```
+
+| Where | What it does |
+|---|---|
+| Top row of buttons | Adds a box, a ball or another shape. Click the button, then click in the world |
+| Second row | Arrow: select. Cross: move. Circle: rotate |
+| **Entity Tree**, lower right | Everything in the world. Click a name to select it |
+| **Component Inspector**, upper right | The numbers of what you selected. Open **Pose** to see x, y and z |
+| Bottom left | Play or pause, one step, reset |
+| Three dots, upper right | More panels, with a search box |
+
+| Mouse in Gazebo | |
+|---|---|
+| Hold left | Move the view |
+| Hold middle (press the wheel) | Turn the view |
+| Roll the wheel | Zoom |
+
+**Try it:** press play. One shape falls over at once: this world has gravity. Add a box. Then choose the move tool, click the blue ball, and pull its
+blue arrow up. Let go, and it falls.
+
 ## Start it
 
 ```bash
@@ -23,7 +47,9 @@ ros2 launch octagon_sim sim.launch.py
 **You should see** a room with an orange box, a green pillar, a low blue box, and the robot. The number at the bottom right is the speed of the
 simulation. Near 100 % is perfect. Much less is fine, too: everything just happens more slowly.
 
-Hold the left mouse button to move the view, the right one to turn it, and use the wheel to zoom.
+The terminal also prints yellow warnings about `gz_frame_id`. They are harmless.
+
+This window has fewer panels, to keep it simple. With the three dots you can add the Entity Tree and the Component Inspector here, too.
 
 ## Drive it
 

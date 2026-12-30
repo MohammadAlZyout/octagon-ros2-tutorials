@@ -19,6 +19,8 @@ ros2 launch octagon_sim view_robot.launch.py
 | `lidar_link` | In the lidar |
 | `camera_link` | In the camera. It looks down a little |
 
+When you stop it with Ctrl+C, red lines say `process has died`. That is only your Ctrl+C.
+
 ## Read the model
 
 The robot is one text file: [octagon.urdf.xacro](../octagon_sim/urdf/octagon.urdf.xacro). A **link** is a part. A **joint** says where a part sits on another one:

@@ -22,6 +22,10 @@ And there is the blue box, which the lidar missed.
 Behind the boxes there are holes. The camera cannot look through them, so it knows nothing about the space behind. Drive around a box, and the
 hole moves.
 
+**Add a camera yourself.** In any RViz window: **Add > By topic > /camera > /image > Image > OK**. The picture appears in its own panel. For the
+points, add **/points > PointCloud2**. Open a display to change its settings, for example **Size (m)** or **Style**. An empty picture usually means a
+wrong topic, or that the simulation is not running.
+
 ## An image is a table
 
 ```bash

@@ -36,7 +36,9 @@ Part 3 will find out where the robot is, and draw maps.
 2. Do an exercise, commit it, and push it to your copy.
 3. Open the **Actions** tab of your copy and click the newest run. After a few minutes you see, for example, `figure_eight: 6/8`.
 
-Try as often as you like. The same check runs on your computer, in the folder `turtle_basics` or `robot_basics`:
+There are no deadlines: start any time, and try as often as you like. New lessons come into your copy with **Actions > Get new lessons > Run workflow**.
+
+The same check runs on your computer, in the folder `turtle_basics` or `robot_basics`:
 
 ```bash
 cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics

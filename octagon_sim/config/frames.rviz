@@ -44,7 +44,7 @@ Visualization Manager:
         camera_link:
           Value: true
   Global Options:
-    Background Color: 48; 48; 48
+    Background Color: 112; 124; 140
     Fixed Frame: odom
     Frame Rate: 30
   Tools:

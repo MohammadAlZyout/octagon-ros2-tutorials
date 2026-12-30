@@ -19,7 +19,7 @@ ros2 launch turtle_basics circle.launch.py
 
 ```bash
 ros2 service list
-ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{r: 255, g: 200, b: 0, width: 5}"
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{r: 255, g: 200, b: 0, width: 6}"
 ros2 service call /spawn turtlesim/srv/Spawn "{x: 2.0, y: 2.0, name: 'anna'}"
 ros2 service call /clear std_srvs/srv/Empty
 ```
