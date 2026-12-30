@@ -7,6 +7,7 @@ new="$1"
 (cd "$new" && git ls-files) | while IFS= read -r file; do
   case "$file" in
     .github/*) continue ;;                              # GitHub does not let a workflow change these
+    docs/*) continue ;;                                 # the web page of the original
     README.md | lessons/* | */test/*) ;;                # always the newest
     *) [ -e "$file" ] && continue ;;                    # yours stays as it is
   esac
