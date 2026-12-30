@@ -19,6 +19,9 @@ ros2 launch octagon_sim view_robot.launch.py
 | `lidar_link` | In the lidar |
 | `camera_link` | In the camera. It looks down a little |
 
+In the panel **Displays**, `Robot` has the type **RobotModel**, and `Frames` has the type **TF**. In your own RViz window, add them with
+**Add > By display type**.
+
 When you stop it with Ctrl+C, red lines say `process has died`. That is only your Ctrl+C.
 
 ## Read the model
@@ -43,7 +46,11 @@ ros2 launch octagon_sim sim.launch.py rviz:=frames
 ros2 run tf2_ros tf2_echo base_link lidar_link        # in a second terminal
 ```
 
-**You should see** `Translation: [0.300, 0.000, 0.410]`. The lidar is 30 cm in front of the middle, and 41 cm above the floor.
+**You should see** `Translation: [0.300, 0.000, 0.410]`. The lidar is 30 cm in front of the middle, and 41 cm above the floor. Before that, it can say
+`frame does not exist`: it only waits for the first message.
+
+Ask for `camera_link`, too. The camera is turned: about 15 degrees down. You find cos(15°) = 0.966 and sin(15°) = 0.257 in the **Matrix**, and the shift in
+its last column. What that means comes in [the math below](#turned-frames).
 
 One more frame appears here: `odom`. It stays where the robot started, while the robot moves away from it. So "where is the robot?" means "where is
 `base_link` in `odom`?"
@@ -82,6 +89,35 @@ Check it with two easy angles. At 0 degrees, cos is 1 and sin is 0: everything i
 
 **From one frame to another:** when two frames look in the same direction, you only add the distance between them. A friend stands 2 m in front of you, and
 sees a tree 5 m ahead of them. From you, it is 2 + 5 = 7 m ahead.
+
+#### Turned frames
+
+For this exercise, adding is enough. But what if the friend is turned, too? Then **first turn the point, and then add**.
+
+Your friend is turned 30 degrees to the left, and sees a ball "4 ahead, and 1 to the left". Walk there in two steps:
+
+![Two walks: 4 along the turned x arrow, then 1 along the turned y arrow](images/turn.svg)
+
+- 4 along the friend's x: this is the triangle from above, 3.5 and 2.
+- 1 along the friend's y. This arrow is turned, too. It goes 0.5 **back**, and 0.87 up.
+- Add both walks: x = 3.5 - 0.5 = 3, and y = 2 + 0.87, about 2.9.
+
+The same with letters:
+
+```text
+new x = x × cos(angle) - y × sin(angle)
+new y = x × sin(angle) + y × cos(angle)
+```
+
+These four numbers in a small table are a **rotation matrix**. Its first column says where the x arrow points, and its second column where the y arrow points:
+
+```text
+cos  -sin
+sin   cos
+```
+
+If the friend also stands at another place, for example at (2, 1), add it at the end: (3 + 2, 2.9 + 1) = (5, 3.9). A turn and a shift together are called a
+**transform**. tf2 stores one for every arrow between two frames, in 3D.
 
 Do you wonder about the four numbers in `robot_position.py`? A **quaternion** is another way to write a direction in space. You don't have to calculate with
 it: the function `heading` turns it into degrees.

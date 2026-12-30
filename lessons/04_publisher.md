@@ -93,14 +93,14 @@ Every 0.1 seconds means ten times a second, because 1 / 0.1 = 10.
 
 ### The math you need: circles and radians
 
-The **radius** is the way from the center of a circle to its edge. Take a rope as long as the radius, and lay it along the circle. The angle that it
+The **radius** is the distance from the center of a circle to its edge. Take a rope as long as the radius, and lay it along the circle. The angle that it
 covers is **one radian**, about 57 degrees.
 
 ![Left: one radian. Right: about 6.28 of them make a full circle](images/radian.svg)
 
 How many ropes fit around the whole circle? Six, and a little more: always 2 × π. **π** (pi) is about 3.14, so a full turn is about 6.28 radians.
 
-Now the turtle. In one second it turns 1 radian, so it drives a way as long as one radius. But its speed is 2 units per second, so this way is 2 units
+Now the turtle. In one second it turns 1 radian, so it drives a distance as long as one radius. But its speed is 2 units per second, so this distance is 2 units
 long. The radius must be 2 units! That gives the rule:
 
 ```text

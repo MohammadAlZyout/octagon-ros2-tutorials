@@ -33,6 +33,14 @@ Part 3 will find out where the robot is, and draw maps.
 
 **Extra: [fix the bug](lessons/fix_the_bug.md).** One small broken program for each lesson from 4 to 10. Can you repair them all?
 
+## How to use a lesson page
+
+1. Open the lesson in the table above, and work from top to bottom.
+2. Every gray box is a command. Point at it, click the **copy** button at its right side, and paste it into the terminal with **Ctrl+Shift+V**. Then press Enter.
+3. Compare with **You should see**. Is it different? Look for **If it does not work** on the same page, or ask in the
+   [Discussions](https://github.com/MohammadAlZyout/octagon-ros2-tutorials/discussions).
+4. Do the part **Your turn** yourself, and check it with the command below it.
+
 ## Get your score automatically
 
 1. New to GitHub? [Make a free account](lessons/github_account.md) first.

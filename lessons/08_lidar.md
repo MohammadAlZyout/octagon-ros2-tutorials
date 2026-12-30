@@ -21,6 +21,15 @@ rviz2
    `/robot_description`.
 5. **Save it:** **File > Save Config As**, for example `my_view.rviz`. Next time, start with `rviz2 -d my_view.rviz`.
 
+**What you see in the RViz window:**
+
+| Part | What it is for |
+|---|---|
+| **Displays**, on the left | Everything that RViz draws. Most displays read one topic |
+| The 3D view, in the middle | The result |
+| **Views**, on the right | From where you look |
+| **Time**, at the bottom | The time of the simulation |
+
 The check mark next to a display hides it and shows it again.
 
 **Careful, the mouse works differently here:** hold **left to turn** the view, the **middle to move** it, and roll the wheel to zoom. At the bottom, RViz

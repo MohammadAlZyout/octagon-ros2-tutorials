@@ -157,7 +157,7 @@ Open `python_basics` in VS Code. Every file says what to do, and prints a small 
 |---|---|---|
 | `battery.py` | Is the battery full, ok or low? | `if`, `elif`, `else` |
 | `closest.py` | The nearest distance of a lidar | a list and `for` |
-| `path_length.py` | How long is the way through all points? | places in a list, `math` |
+| `path_length.py` | How long is the path through all points? | places in a list, `math` |
 | `odometer.py` | A counter that remembers the meters | a class and `self` |
 
 Then repair four broken programs, one of each kind of error: `bug_syntax.py`, `bug_type.py`, `bug_runtime.py`, `bug_logic.py`. Run each one first, and say

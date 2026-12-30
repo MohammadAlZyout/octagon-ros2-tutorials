@@ -103,7 +103,7 @@ Drive a square with sides of 1 meter: ahead, turn left, ahead, turn left, and so
 
 ### The math you need: speed, time and remainder
 
-- **Speed** says how far you get in one second. So `way = speed × time`, and `time = way / speed`. 1 meter at 0.25 m/s takes 1 / 0.25 = 4 seconds.
+- **Speed** says how far you get in one second. So `distance = speed × time`, and `time = distance / speed`. 1 meter at 0.25 m/s takes 1 / 0.25 = 4 seconds.
 - **Turning** works the same way: `time = angle / turning speed`. A quarter turn is 90 degrees, or π / 2, about 1.57 radians. At 0.5 rad/s it takes
   1.57 / 0.5, about 3.14 seconds. (What is a radian? See [lesson 4](04_publisher.md#the-math-you-need-circles-and-radians).)
 - **Remainder** is what is left after dividing. 17 seconds are 2 times 7 seconds, and 3 are left. In Python: `17 // 7` is 2, and `17 % 7` is 3. So if one
