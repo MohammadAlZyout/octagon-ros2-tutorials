@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="Arial, sans-serif" font-size="20">
+<rect width="760" height="300" fill="#ffffff"/>
+<g fill="none" stroke="#444" stroke-width="3"><circle cx="160" cy="150" r="110"/><circle cx="560" cy="150" r="110"/></g>
+<path d="M160 150 L270 150 A110 110 0 0 0 219.4 57.4 Z" fill="#FFE08A" stroke="#444" stroke-width="2"/>
+<path d="M270 150 A110 110 0 0 0 219.4 57.4" fill="none" stroke="#C98A00" stroke-width="9"/>
+<text x="188" y="174" fill="#222">radius</text><text x="272" y="92" fill="#8a5f00">as long as</text><text x="272" y="114" fill="#8a5f00">the radius</text><text x="181" y="134" fill="#222">1 rad</text>
+<g fill="none" stroke-width="9"><path d="M670.0 150.0 A110 110 0 0 0 619.4 57.4" stroke="#F2A900"/><path d="M619.4 57.4 A110 110 0 0 0 514.2 50.0" stroke="#1A5FB4"/><path d="M514.2 50.0 A110 110 0 0 0 451.1 134.5" stroke="#F2A900"/><path d="M451.1 134.5 A110 110 0 0 0 488.1 233.2" stroke="#1A5FB4"/><path d="M488.1 233.2 A110 110 0 0 0 591.2 255.5" stroke="#F2A900"/><path d="M591.2 255.5 A110 110 0 0 0 665.6 180.7" stroke="#1A5FB4"/><path d="M665.6 180.7 A110 110 0 0 0 670.0 150.0" stroke="#444"/></g>
+<text x="560" y="146" text-anchor="middle" fill="#222">6 radii and a bit:</text><text x="560" y="174" text-anchor="middle" fill="#222">2 × π ≈ 6.28</text>
+</svg>

@@ -54,6 +54,13 @@ Write a program that tells where the orange box is: -1 at the left edge of the i
 2. Write `orange_position(table)`. It returns the position, or `None` when there is no orange.
 3. Print the answer once a second. Then turn the robot, and watch it change.
 
+### The math you need: average, and a number from -1 to +1
+
+- **Average:** add all numbers, and divide by how many there are. The average of 2, 4 and 9 is 15 / 3 = 5. Numpy does it with `.mean()`.
+- **Scaling:** an answer in pixels depends on the size of the image. An answer from -1 to +1 does not. First ask how far a point is from the middle, and
+  then divide by the way from the middle to the edge. An example with a ruler of 30 cm: the middle is 15. The point 24 is 9 to the right of it, and
+  9 / 15 = 0.6. The point 0 gives -15 / 15 = -1.
+
 **Hints**
 
 - Orange means: much red, less green, almost no blue. Is red more than 1.5 times green, and green more than 1.5 times blue?

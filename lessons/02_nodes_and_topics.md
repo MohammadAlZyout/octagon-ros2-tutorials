@@ -32,6 +32,15 @@ ros2 topic hz /turtle1/pose              # about 60 times a second. Stop with Ct
 
 `x` and `y` are the position. `theta` is the direction in radians: 0 is to the right, and 1.57 is up.
 
+### The math you need: x, y and an angle
+
+- **x and y** say where a point is. Start in the bottom left corner: go `x` to the right, then `y` up. The window is about 11 units wide and 11 high, so
+  the turtle starts in the middle, at about 5.5 and 5.5.
+- **An angle** says how far something is turned. You know degrees: a full turn is 360, and a quarter turn is 90.
+- **ROS 2 uses radians** instead of degrees. A full turn is 2 × π, about 6.28 radians. So a half turn is about 3.14, and a quarter turn is about 1.57.
+  Why such a strange number? [Lesson 4](04_publisher.md#the-math-you-need-circles-and-radians) shows it in one picture.
+- **From degrees to radians:** multiply by π and divide by 180. For 90 degrees: 90 × 3.14 / 180 = 1.57. In Python, `math.radians(90)` does it for you.
+
 ## Drive without the keyboard
 
 Stop the keyboard node with Ctrl+C. Now you publish the message yourself:

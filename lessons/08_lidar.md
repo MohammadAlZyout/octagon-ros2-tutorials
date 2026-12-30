@@ -53,6 +53,17 @@ ros2 topic echo --once /lidar/scan --field ranges
 angle = angle_min + i * angle_increment
 ```
 
+### The math you need: from place to angle
+
+Think of a clock hand that starts at the first beam, and jumps a little to the left for every value. `angle_min` is the start, and `angle_increment` is the
+size of one jump. After `i` jumps, the angle is the start plus `i` times the jump.
+
+Here the lidar looks from -135 degrees (behind you on the right) to +135 degrees (behind you on the left). 541 values have 540 gaps between them, so one
+jump is 270 / 540 = 0.5 degrees. The value at place 270 is then at -135 + 270 × 0.5 = 0 degrees: straight ahead.
+
+The message has the same numbers in radians: -2.356 and 0.0087. To change radians to degrees, multiply by 180 and divide by π, or let Python do it with
+`math.degrees(2.356)`. (What is a radian? See [lesson 4](04_publisher.md#the-math-you-need-circles-and-radians).)
+
 0 is straight ahead, positive is left, negative is right. `inf` means that nothing was hit.
 
 ## The nearest obstacle

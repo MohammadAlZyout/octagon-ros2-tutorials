@@ -101,11 +101,18 @@ Drive a square with sides of 1 meter: ahead, turn left, ahead, turn left, and so
 2. Write `command_at(seconds)`. Drive at most 0.5 m/s, and turn at most 1.0 rad/s.
 3. Build, open a new terminal, start the simulation, and run `ros2 run robot_basics square`.
 
+### The math you need: speed, time and remainder
+
+- **Speed** says how far you get in one second. So `way = speed × time`, and `time = way / speed`. 1 meter at 0.25 m/s takes 1 / 0.25 = 4 seconds.
+- **Turning** works the same way: `time = angle / turning speed`. A quarter turn is 90 degrees, or π / 2, about 1.57 radians. At 0.5 rad/s it takes
+  1.57 / 0.5, about 3.14 seconds. (What is a radian? See [lesson 4](04_publisher.md#the-math-you-need-circles-and-radians).)
+- **Remainder** is what is left after dividing. 17 seconds are 2 times 7 seconds, and 3 are left. In Python: `17 // 7` is 2, and `17 % 7` is 3. So if one
+  part of your square takes 7 seconds, `//` says which part you are in, and `%` says how long you have been in it.
+
 **Hints**
 
-- Time is distance divided by speed. 1 meter at 0.25 m/s takes 4 seconds.
-- A quarter turn is `math.pi / 2` radians. At 0.5 rad/s it takes about 3.14 seconds.
-- `seconds % 7` is the time since the last multiple of 7. That helps with things that repeat.
+- In Python, π is `math.pi`, so a quarter turn is `math.pi / 2`.
+- One side and one corner always repeat together. Calculate their time first.
 
 ```bash
 cd ~/ros2_ws/src/octagon-ros2-tutorials/robot_basics

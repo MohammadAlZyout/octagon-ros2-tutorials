@@ -89,9 +89,26 @@ Open [circle.py](../turtle_basics/turtle_basics/circle.py). Three lines do the w
 | `self.create_timer(0.1, self.on_timer)` | "Call `on_timer` every 0.1 seconds" |
 | `self.publisher.publish(...)` | Send one message |
 
-The size of the circle is speed divided by turning: 2.0 / 1.0 gives a radius of 2.
+Every 0.1 seconds means ten times a second, because 1 / 0.1 = 10.
 
-**Try it:** change `angular.z` to 2.0 and run it again. What is the radius now?
+### The math you need: circles and radians
+
+The **radius** is the way from the center of a circle to its edge. Take a rope as long as the radius, and lay it along the circle. The angle that it
+covers is **one radian**, about 57 degrees.
+
+![Left: one radian. Right: about 6.28 of them make a full circle](images/radian.svg)
+
+How many ropes fit around the whole circle? Six, and a little more: always 2 × π. **π** (pi) is about 3.14, so a full turn is about 6.28 radians.
+
+Now the turtle. In one second it turns 1 radian, so it drives a way as long as one radius. But its speed is 2 units per second, so this way is 2 units
+long. The radius must be 2 units! That gives the rule:
+
+```text
+radius = speed / turning             2.0 / 1.0 = 2.0
+time for a full circle = 6.28 / turning      6.28 / 1.0 = 6.28 seconds
+```
+
+**Try it:** change `angular.z` to 2.0 and run it again. What is the radius now? How long does one circle take?
 
 ## Your turn: a figure eight
 
@@ -106,6 +123,9 @@ Write a program that drives one full circle to the left, then one to the right, 
 **Hints**
 
 - At 1 radian per second, a full circle takes `2 * math.pi` seconds, about 6.28.
+- Which circle are you in? Divide the seconds by the time of one circle. After 10 seconds: 10 / 6.28 is about 1.6, so one circle is done, and you are in
+  the second one. In Python, `//` gives only the whole number: `10 // 6.28` is `1.0`.
+- `number % 2` is what is left after dividing by 2: 0 for even numbers, and 1 for odd numbers. That helps with left, right, left, right.
 - `self.get_clock().now()` is the time now. Save it once at the start. The difference between two times has `.nanoseconds`.
 
 ## Check it and send it in

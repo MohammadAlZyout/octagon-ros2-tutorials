@@ -65,6 +65,27 @@ The lidar gives a distance and an angle, measured from the lidar. Find the same 
 2. Write `in_base_link(distance, angle)`. It returns x and y in meters.
 3. Find the nearest reading in **all** directions, and print its x and y once a second.
 
+### The math you need: from distance and angle to x and y
+
+The lidar says "4 meters away, 30 degrees to the left". But how far ahead is that, and how far to the left? Draw a triangle:
+
+![A triangle: x is distance times cos(angle), y is distance times sin(angle)](images/triangle.svg)
+
+- **cos** (cosine) of the angle says which part of the distance goes ahead, along x.
+- **sin** (sine) of the angle says which part goes to the side, along y.
+
+You don't calculate them by hand. Python does it: `math.cos(math.radians(30))` is about 0.87, and `math.sin(math.radians(30))` is 0.5. So the point is
+4 × 0.87, about 3.5 m ahead, and 4 × 0.5 = 2 m to the left.
+
+Check it with two easy angles. At 0 degrees, cos is 1 and sin is 0: everything is ahead. At 90 degrees, cos is 0 and sin is 1: everything is to the left.
+`math.cos` and `math.sin` want radians, and the lidar already gives radians.
+
+**From one frame to another:** when two frames look in the same direction, you only add the distance between them. A friend stands 2 m in front of you, and
+sees a tree 5 m ahead of them. From you, it is 2 + 5 = 7 m ahead.
+
+Do you wonder about the four numbers in `robot_position.py`? A **quaternion** is another way to write a direction in space. You don't have to calculate with
+it: the function `heading` turns it into degrees.
+
 **Hints**
 
 - From the lidar: x is `distance * math.cos(angle)`, and y is `distance * math.sin(angle)`.
