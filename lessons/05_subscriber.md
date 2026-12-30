@@ -1,4 +1,4 @@
-# 4. Your first subscriber
+# 5. Your first subscriber
 
 A publisher talks. A **subscriber** listens. You don't ask for new messages: ROS 2 calls your function each time one arrives. Such a function
 is a **callback**.
@@ -40,7 +40,7 @@ Write a program that adds up how far the turtle has driven, and prints it once a
 1. Copy `wall_alarm.py` to `distance_meter.py`. Change the class name and the node name.
 2. Write a function `add_distance(total, old_x, old_y, x, y)`. It returns the old total plus the length of this small step.
 3. In the callback, remember the last position. The first message has no "last", so take care of that.
-4. Print the total from a timer, as in lesson 3.
+4. Print the total from a timer, as in lesson 4.
 
 **Hint:** `math.hypot(a, b)` gives the length of the long side of a triangle.
 
@@ -51,4 +51,6 @@ cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics
 python3 -m pytest -k distance_meter
 ```
 
-Next: [services, parameters and launch files](05_services_parameters_launch.md).
+Then commit and sync it, as in lesson 3.
+
+Next: [services, parameters and launch files](06_services_parameters_launch.md).

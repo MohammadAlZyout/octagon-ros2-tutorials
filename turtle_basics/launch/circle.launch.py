@@ -1,4 +1,4 @@
-"""Lesson 5: start three programs with one command.
+"""Lesson 6: start three programs with one command.
 
     ros2 launch turtle_basics circle.launch.py
 """

@@ -27,10 +27,11 @@ jobs:
         with:
           path: src/octagon-ros2-tutorials
 
-      - name: Install the turtle simulator
+      - name: Install the turtle simulator and the robot model tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends ros-jazzy-turtlesim python3-pytest
+          apt-get install -y --no-install-recommends ros-jazzy-turtlesim ros-jazzy-xacro liburdfdom-tools \
+            ros-jazzy-sensor-msgs ros-jazzy-tf2-ros python3-numpy python3-pytest
 
       - name: Build
         run: |
@@ -40,5 +41,14 @@ jobs:
       - name: Test
         run: |
           source install/setup.bash
-          cd src/octagon-ros2-tutorials/turtle_basics
-          python3 -m pytest -rs
+          failed=0
+          for package in turtle_basics robot_basics; do
+            (cd src/octagon-ros2-tutorials/$package && python3 -m pytest -rs) || failed=1
+          done
+          exit $failed
+
+      - name: Check the robot model
+        run: |
+          source install/setup.bash
+          xacro src/octagon-ros2-tutorials/octagon_sim/urdf/octagon.urdf.xacro > /tmp/octagon.urdf
+          check_urdf /tmp/octagon.urdf

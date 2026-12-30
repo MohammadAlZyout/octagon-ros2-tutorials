@@ -1,4 +1,4 @@
-"""Automatic checks for the exercises of lessons 3 and 4. You don't need to change this file.
+"""Automatic checks for the exercises of lessons 4 and 5. You don't need to change this file.
 
 An exercise is skipped until its file exists. Check one exercise with, for example:
 

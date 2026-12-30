@@ -1,4 +1,4 @@
-"""Lesson 5: the circle again, with settings you can change while it runs.
+"""Lesson 6: the circle again, with settings you can change while it runs.
 
     ros2 run turtle_basics circle_params --ros-args -p speed:=1.0
 """

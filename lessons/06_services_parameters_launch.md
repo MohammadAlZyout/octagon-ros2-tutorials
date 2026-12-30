@@ -1,4 +1,4 @@
-# 5. Services, parameters and launch files
+# 6. Services, parameters and launch files
 
 | | Use it for | Example |
 |---|---|---|
@@ -19,7 +19,7 @@ ros2 launch turtle_basics circle.launch.py
 
 ```bash
 ros2 service list
-ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{r: 255, g: 200, b: 0, width: 5}"
+ros2 service call /turtle1/set_pen turtlesim/srv/SetPen "{r: 255, g: 200, b: 0, width: 6}"
 ros2 service call /spawn turtlesim/srv/Spawn "{x: 2.0, y: 2.0, name: 'anna'}"
 ros2 service call /clear std_srvs/srv/Empty
 ```
@@ -57,3 +57,5 @@ python3 -m pytest -k small_circle
 This test starts your launch file for real and measures what the turtle does.
 
 **That was part 1.** You know nodes, topics, services, parameters and launch files. A real robot uses the same five ideas.
+
+Next, in part 2: [a robot in simulation](07_robot_in_simulation.md).

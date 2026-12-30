@@ -1,4 +1,4 @@
-"""Lesson 4: listen to the turtle's position, and warn when it is close to a wall.
+"""Lesson 5: listen to the turtle's position, and warn when it is close to a wall.
 
     ros2 run turtle_basics wall_alarm
 """

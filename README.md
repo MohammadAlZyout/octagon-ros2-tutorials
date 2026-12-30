@@ -7,25 +7,38 @@ ROS experience.
 
 ## Lessons
 
+**Part 1: the basics, with a turtle**
+
 | Lesson | You learn | Exercise |
 |---|---|---|
 | [0. What we will build](lessons/00_what_we_build.md) | What ROS 2 is for | |
 | [1. Install Ubuntu and ROS 2](lessons/01_setup.md) | From Windows to "Hello World" | |
 | [2. Nodes and topics](lessons/02_nodes_and_topics.md) | How programs talk to each other | |
-| [3. Your first publisher](lessons/03_publisher.md) | Make the turtle drive a circle | `figure_eight.py` |
-| [4. Your first subscriber](lessons/04_subscriber.md) | React to where the turtle is | `distance_meter.py` |
-| [5. Services, parameters, launch files](lessons/05_services_parameters_launch.md) | Start and change everything with one command | `small_circle.launch.py` |
+| [3. VS Code and GitHub](lessons/03_vscode_and_github.md) | Your editor, and how to send in your work | |
+| [4. Your first publisher](lessons/04_publisher.md) | Make the turtle drive a circle | `figure_eight.py` |
+| [5. Your first subscriber](lessons/05_subscriber.md) | React to where the turtle is | `distance_meter.py` |
+| [6. Services, parameters, launch files](lessons/06_services_parameters_launch.md) | Start and change everything with one command | `small_circle.launch.py` |
 
-Part 2 will use a robot with a lidar and a camera, and part 3 will draw maps.
+**Part 2: a robot and its sensors**
+
+| Lesson | You learn | Exercise |
+|---|---|---|
+| [7. A robot in simulation](lessons/07_robot_in_simulation.md) | Drive a robot in Gazebo | `square.py` |
+| [8. Lidar](lessons/08_lidar.md) | Measure distances all around | `stop_before_wall.py` |
+| [9. Camera](lessons/09_camera.md) | Colors, distances and 3D points | `find_orange.py` |
+| [10. The robot model and frames](lessons/10_model_and_frames.md) | Where every measurement belongs | `obstacle_position.py` |
+
+Part 3 will find out where the robot is, and draw maps.
 
 ## Get your score automatically
 
-1. Click **Use this template > Create a new repository** at the top of this page. Now you have your own copy. Keep it **Public**, because
-   GitHub then runs your tests for free.
-2. Do an exercise, and push it to your copy.
-3. Open the **Actions** tab of your copy and click the newest run. After a minute or two you see, for example, `figure_eight: 6/8`.
+1. Make your own copy with **Use this template > Create a new repository**, and keep it **Public**. [Lesson 3](lessons/03_vscode_and_github.md) shows every step.
+2. Do an exercise, commit it, and push it to your copy.
+3. Open the **Actions** tab of your copy and click the newest run. After a few minutes you see, for example, `figure_eight: 6/8`.
 
-Try as often as you like. The same check runs on your computer:
+There are no deadlines: start any time, and try as often as you like. New lessons come into your copy with **Actions > Get new lessons > Run workflow**.
+
+The same check runs on your computer, in the folder `turtle_basics` or `robot_basics`:
 
 ```bash
 cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics
