@@ -42,9 +42,20 @@ jobs:
         run: |
           source install/setup.bash
           failed=0
-          for package in turtle_basics robot_basics; do
-            (cd src/octagon-ros2-tutorials/$package && python3 -m pytest -rs) || failed=1
+          export SCORE_FILE="$PWD/score.txt"
+          for tests in src/octagon-ros2-tutorials/*/test/conftest.py; do
+            (cd "$(dirname "$(dirname "$tests")")" && python3 -m pytest -rs) || failed=1
           done
+          read -r done total < <(awk '{ d += $1; t += $2 } END { print d, t }' score.txt)
+          {
+            echo "## Your badge"
+            echo
+            echo "Copy this line into any page of yours on GitHub, for example \`my_notes.md\`:"
+            echo
+            echo '```'
+            echo "![ROS 2 course](https://img.shields.io/badge/ROS_2_course-${done}%2F${total}-blue)"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
           exit $failed
 
       - name: Check the robot model

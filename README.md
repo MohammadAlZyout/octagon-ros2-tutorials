@@ -30,11 +30,15 @@ ROS experience.
 
 Part 3 will find out where the robot is, and draw maps.
 
+**Extra: [fix the bug](lessons/fix_the_bug.md).** One small broken program for each lesson from 4 to 10. Can you repair them all?
+
 ## Get your score automatically
 
 1. Make your own copy with **Use this template > Create a new repository**, and keep it **Public**. [Lesson 3](lessons/03_vscode_and_github.md) shows every step.
 2. Do an exercise, commit it, and push it to your copy.
 3. Open the **Actions** tab of your copy and click the newest run. After a few minutes you see, for example, `figure_eight: 6/8`.
+
+The same page shows a badge with your progress. Copy its line into any page of yours on GitHub.
 
 There are no deadlines: start any time, and try as often as you like. New lessons come into your copy with **Actions > Get new lessons > Run workflow**.
 
