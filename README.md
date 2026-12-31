@@ -28,10 +28,17 @@ ROS experience.
 | [8. Lidar](lessons/08_lidar.md) | Measure distances all around | `stop_before_wall.py` |
 | [9. Camera](lessons/09_camera.md) | Colors, distances and 3D points | `find_orange.py` |
 | [10. The robot model and frames](lessons/10_model_and_frames.md) | Where every measurement belongs | `obstacle_position.py` |
+| [Line by line](lessons/line_by_line.md) | Write a node from an empty file, and understand every library so far | `my_node.py`, `follow_me.py` |
 
-Part 3 will find out where the robot is, and draw maps.
+**Part 3: position, maps and goals**
 
-**Extra: [fix the bug](lessons/fix_the_bug.md).** One small broken program for each lesson from 4 to 10. Can you repair them all?
+| Lesson | You learn | Exercise |
+|---|---|---|
+| [11. Where am I? Wheels and IMU](lessons/11_wheels_and_imu.md) | Why wheels alone are wrong, and how to mix sensors | `my_odometry.py` |
+| [12. Making a map](lessons/12_making_a_map.md) | Draw the house with the lidar | `map_reader.py` |
+| [13. Going to a goal](lessons/13_going_to_a_goal.md) | The robot finds its own way | `patrol.py` |
+
+**Extra: [fix the bug](lessons/fix_the_bug.md).** One small broken program for each lesson from 4 to 13. Can you repair them all?
 
 ## How to use a lesson page
 
@@ -52,7 +59,7 @@ The same page has a link to share your progress on LinkedIn or Facebook, in Engl
 
 There are no deadlines: start any time, and try as often as you like. New lessons come into your copy with **Actions > Get new lessons > Run workflow**.
 
-The same check runs on your computer, in the folder `python_basics`, `turtle_basics` or `robot_basics`:
+The same check runs on your computer, in the folder `python_basics`, `turtle_basics`, `robot_basics` or `robot_navigation`:
 
 ```bash
 cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics

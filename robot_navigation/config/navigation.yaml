@@ -1,0 +1,129 @@
+# Settings of Nav2: several small programs that together drive the robot to a goal
+
+# ===== 1. Which map =====
+map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: ""               # goal.launch.py fills this in
+
+# ===== 2. Where on the map are we? It compares the lidar with the map =====
+amcl:
+  ros__parameters:
+    use_sim_time: true
+    scan_topic: /lidar/scan
+    base_frame_id: base_link
+    odom_frame_id: odom
+    global_frame_id: map
+    set_initial_pose: true          # the robot always starts at the same place
+    initial_pose: {x: 0.0, y: 0.0, z: 0.0, yaw: 0.0}
+    min_particles: 500              # so many guesses at least ...
+    max_particles: 2000             # ... and at most
+    update_min_d: 0.1               # check again after 10 cm ...
+    update_min_a: 0.1               # ... or after 0.1 radians, about 6 degrees
+    max_beams: 90                   # use only some of the 541 readings
+    laser_max_range: 12.0
+
+# ===== 3. Find a way: the planner =====
+planner_server:
+  ros__parameters:
+    use_sim_time: true
+    planner_plugins: [GridBased]
+    GridBased:
+      plugin: nav2_navfn_planner::NavfnPlanner
+      tolerance: 0.25               # it may end this far from the goal
+      allow_unknown: false          # never drive where the map is gray
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: map
+      robot_base_frame: base_link
+      robot_radius: 0.35            # meters, from the middle to the farthest corner
+      resolution: 0.05
+      update_frequency: 2.0
+      publish_frequency: 1.0
+      plugins: [static_layer, obstacle_layer, inflation_layer]
+      static_layer:
+        plugin: nav2_costmap_2d::StaticLayer            # the walls of the map
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer          # what the lidar sees now
+        observation_sources: lidar
+        lidar: {topic: /lidar/scan, data_type: LaserScan, marking: true, clearing: true, inf_is_valid: true,
+                min_obstacle_height: 0.1, max_obstacle_height: 1.0, obstacle_max_range: 8.0, raytrace_max_range: 9.0}
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer         # keep a distance from both
+        inflation_radius: 0.6
+        cost_scaling_factor: 5.0
+
+# ===== 4. Follow the way: the controller =====
+controller_server:
+  ros__parameters:
+    use_sim_time: true
+    controller_frequency: 15.0      # so many commands to the wheels per second
+    progress_checker_plugins: [progress_checker]
+    goal_checker_plugins: [goal_checker]
+    controller_plugins: [FollowPath]
+    progress_checker:
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.3 # if it moves less than this ...
+      movement_time_allowance: 10.0 # ... in 10 seconds, it is stuck
+    goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      xy_goal_tolerance: 0.15       # arrived means: at most 15 cm away ...
+      yaw_goal_tolerance: 0.15      # ... and turned at most 9 degrees wrong
+    FollowPath:
+      plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+      desired_linear_vel: 0.4       # meters per second
+      lookahead_dist: 0.5           # steer at a point of the way this far ahead
+      use_velocity_scaled_lookahead_dist: false
+      rotate_to_heading_angular_vel: 0.8
+      rotate_to_heading_min_angle: 0.6
+      max_angular_accel: 2.0
+      use_rotate_to_heading: true
+      allow_reversing: false
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: true
+      global_frame: odom
+      robot_base_frame: base_link
+      robot_radius: 0.35
+      resolution: 0.05
+      rolling_window: true          # a small window that moves with the robot
+      width: 4
+      height: 4
+      update_frequency: 5.0
+      publish_frequency: 2.0
+      plugins: [obstacle_layer, inflation_layer]
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        observation_sources: lidar
+        lidar: {topic: /lidar/scan, data_type: LaserScan, marking: true, clearing: true, inf_is_valid: true,
+                min_obstacle_height: 0.1, max_obstacle_height: 1.0, obstacle_max_range: 8.0, raytrace_max_range: 9.0}
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.6
+        cost_scaling_factor: 5.0
+
+# ===== 5. What to do when it is stuck =====
+behavior_server:
+  ros__parameters:
+    use_sim_time: true
+    behavior_plugins: [spin, backup, wait]
+    spin: {plugin: nav2_behaviors::Spin}
+    backup: {plugin: nav2_behaviors::BackUp}
+    wait: {plugin: nav2_behaviors::Wait}
+    global_frame: map
+    local_frame: odom
+    robot_base_frame: base_link
+
+# ===== 6. The boss: takes the goal, and asks the others =====
+bt_navigator:
+  ros__parameters:
+    use_sim_time: true
+    global_frame: map
+    robot_base_frame: base_link
+    odom_topic: /odometry/filtered

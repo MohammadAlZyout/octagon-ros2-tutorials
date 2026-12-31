@@ -1,0 +1,77 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Property Tree Widget:
+      Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+      Color: 110; 110; 110
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot
+      Enabled: true
+      Alpha: 0.6
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/LaserScan
+      Name: Lidar
+      Enabled: true
+      Topic:
+        Value: /lidar/scan
+      Color Transformer: FlatColor
+      Color: 255; 60; 60
+      Size (Pixels): 6
+      Style: Points
+    - Class: rviz_default_plugins/Path
+      Name: Wheels only
+      Enabled: true
+      Topic:
+        Value: /path/wheels
+      Color: 230; 60; 60
+      Line Style: Billboards
+      Line Width: 0.05
+    - Class: rviz_default_plugins/Path
+      Name: Filter
+      Enabled: true
+      Topic:
+        Value: /path/filter
+      Color: 60; 200; 90
+      Line Style: Billboards
+      Line Width: 0.05
+    - Class: rviz_default_plugins/Path
+      Name: Truth
+      Enabled: true
+      Topic:
+        Value: /path/truth
+      Color: 255; 255; 255
+      Line Style: Billboards
+      Line Width: 0.03
+  Global Options:
+    Background Color: 112; 124; 140
+    Fixed Frame: odom
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Near Clip Distance: 0.01
+      Target Frame: <Fixed Frame>
+      Scale: 62
+      Angle: 0
+      X: 3
+      Y: 1.5
+      Value: TopDownOrtho (rviz_default_plugins)
+    Saved: ~
+Window Geometry:
+  Hide Left Dock: false
+  Hide Right Dock: true
+  Width: 900
+  Height: 650

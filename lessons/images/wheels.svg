@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="sans-serif" font-size="17">
+  <rect width="640" height="300" fill="#ffffff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#333"/></marker></defs>
+  <g fill="#c8ccd2"><rect x="50" y="65" width="70" height="20"/><rect x="50" y="205" width="70" height="20"/></g>
+  <path d="M85 85v120" stroke="#888" stroke-width="3"/><circle cx="85" cy="145" r="6" fill="#d9480f"/>
+  <path d="M130 75H270" stroke="#1c7ed6" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M130 215H470" stroke="#2b8a3e" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M130 145H370" stroke="#d9480f" stroke-width="4" marker-end="url(#a)"/>
+  <text x="140" y="60" fill="#1c7ed6">left wheel: 0.2 m</text>
+  <text x="140" y="245" fill="#2b8a3e">right wheel: 0.5 m</text>
+  <text x="140" y="132" fill="#d9480f">middle: (0.2 + 0.5) / 2 = 0.35 m</text>
+  <path d="M30 75V215" stroke="#333" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="14" y="190" transform="rotate(-90 22 190)" fill="#333">0.48 m</text>
+  <text x="50" y="272" fill="#333">The right wheel drove farther, so the robot turned left:</text>
+  <text x="50" y="292" fill="#333">(0.5 - 0.2) / 0.48 = 0.63 radians</text>
+</svg>

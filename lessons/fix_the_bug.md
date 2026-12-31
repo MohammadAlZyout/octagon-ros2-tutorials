@@ -1,6 +1,6 @@
 # Fix the bug
 
-Seven small programs, one for each lesson from 4 to 10. Each has **one** mistake that every beginner makes. Repairing a program teaches at least
+Ten small programs, one for each lesson from 4 to 13. Each has **one** mistake that every beginner makes. Repairing a program teaches at least
 as much as writing one.
 
 **How it works**
@@ -24,5 +24,11 @@ python3 -m pytest
 | `bug_8` | the simulation | It says 2.7 m, but straight ahead the way is free for 3.4 m | [Lesson 8](08_lidar.md): degrees or radians? |
 | `bug_9` | the simulation | It crashes with `IndexError` | [Lesson 9](09_camera.md): which number comes first in a table? |
 | `bug_10` | the simulation | It says x = 3.1, but the box is at 3.7 | [Lesson 10](10_model_and_frames.md): on which side of `base_link` is the lidar? |
+| `bug_11` | the house | Turn once around: it says thousands of degrees | [Lesson 11](11_wheels_and_imu.md): speed is not an angle yet. What is missing? |
+| `bug_12` | the goal | It says that nothing is known at the start of the robot | [Lesson 12](12_making_a_map.md): where is the corner of the map? |
+| `bug_13` | the goal | Start it twice: the second time, it drives 2 m farther | [Lesson 13](13_going_to_a_goal.md): x = 2, measured from where? |
 
-"The simulation" is `ros2 launch octagon_sim sim.launch.py`.
+"The simulation" is `ros2 launch octagon_sim sim.launch.py`. "The house" is
+`ros2 launch robot_navigation house.launch.py`, and "the goal" is `ros2 launch robot_navigation goal.launch.py`.
+
+*Does `bug_11` say `No executable found`? Your copy is older than this bug. Add its line to `fix_the_bug/setup.py` yourself, as you did for bug 4, and build.*

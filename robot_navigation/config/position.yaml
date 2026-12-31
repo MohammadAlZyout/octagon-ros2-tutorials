@@ -1,0 +1,29 @@
+# Settings of the filter that mixes the wheels and the IMU (package robot_localization).
+# It publishes the topic /odometry/filtered, and the frame base_link in odom.
+ekf_filter_node:
+  ros__parameters:
+    frequency: 30.0
+    two_d_mode: true            # the floor is flat: ignore height, and tilting
+    publish_tf: true
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    # What to take from each sensor. The 15 places are always in this order:
+    #   x y z,  roll pitch yaw,  speed along x y z,  turning speed around x y z,  acceleration along x y z
+
+    # From the wheels: how fast we drive forward (and that we never drive sideways)
+    odom0: /odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, false,
+                   false, false, false]
+
+    # From the IMU: how fast we turn left or right
+    imu0: /imu
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]

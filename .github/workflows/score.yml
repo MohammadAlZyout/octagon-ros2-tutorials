@@ -31,7 +31,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends ros-jazzy-turtlesim ros-jazzy-xacro liburdfdom-tools \
-            ros-jazzy-sensor-msgs ros-jazzy-tf2-ros python3-numpy python3-pytest
+            ros-jazzy-sensor-msgs ros-jazzy-tf2-ros ros-jazzy-nav-msgs ros-jazzy-nav2-msgs python3-numpy python3-pytest
 
       - name: Build
         run: |
@@ -65,3 +65,5 @@ jobs:
           source install/setup.bash
           xacro src/octagon-ros2-tutorials/octagon_sim/urdf/octagon.urdf.xacro > /tmp/octagon.urdf
           check_urdf /tmp/octagon.urdf
+          xacro src/octagon-ros2-tutorials/robot_navigation/urdf/octagon_imu.urdf.xacro > /tmp/octagon_imu.urdf
+          check_urdf /tmp/octagon_imu.urdf

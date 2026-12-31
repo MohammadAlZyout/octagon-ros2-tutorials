@@ -136,4 +136,5 @@ python3 -m pytest -k obstacle_position
 
 **Extra:** find and repair [bug 10](fix_the_bug.md).
 
-**That was part 2.** Your robot drives, sees and knows where its parts are. In part 3, it finds out where it is, and draws a map.
+**That was part 2.** Your robot drives, sees and knows where its parts are. **Next:** write a node yourself, from an empty file: [line by line](line_by_line.md). Then in
+part 3, the robot finds out where it is, and draws a map: [lesson 11](11_wheels_and_imu.md).
