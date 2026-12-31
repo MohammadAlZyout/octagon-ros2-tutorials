@@ -67,3 +67,5 @@ jobs:
           check_urdf /tmp/octagon.urdf
           xacro src/octagon-ros2-tutorials/robot_navigation/urdf/octagon_imu.urdf.xacro > /tmp/octagon_imu.urdf
           check_urdf /tmp/octagon_imu.urdf
+          xacro src/octagon-ros2-tutorials/robot_missions/urdf/octagon_gps.urdf.xacro > /tmp/octagon_gps.urdf
+          check_urdf /tmp/octagon_gps.urdf

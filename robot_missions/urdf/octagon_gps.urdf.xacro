@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!-- The Octagon of part 3, and one more sensor: a GPS. It tells where on Earth the robot is. -->
+<robot name="octagon" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find robot_navigation)/urdf/octagon_imu.urdf.xacro"/>
+
+  <link name="gps_link">
+    <visual><geometry><box size="0.06 0.06 0.02"/></geometry><material name="orange"/></visual>
+  </link>
+  <joint name="gps_joint" type="fixed">
+    <parent link="base_link"/><child link="gps_link"/>
+    <origin xyz="0 0 0.72"/>
+  </joint>
+  <gazebo reference="gps_link">
+    <sensor name="gps" type="navsat">
+      <topic>gps</topic>
+      <gz_frame_id>gps_link</gz_frame_id>
+      <always_on>true</always_on>
+      <update_rate>5</update_rate>
+      <navsat>
+        <!-- A GPS is never exact. This number is in degrees: 0.000002 degrees are about 20 cm -->
+        <position_sensing><horizontal><noise type="gaussian"><mean>0</mean><stddev>0.000002</stddev></noise></horizontal></position_sensing>
+      </navsat>
+    </sensor>
+  </gazebo>
+</robot>

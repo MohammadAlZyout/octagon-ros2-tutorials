@@ -1,7 +1,7 @@
 """Prints the state of each bug, and shows it on the GitHub page of the test run."""
 import os
 
-EXERCISES = [f'bug_{lesson}' for lesson in range(4, 14)]
+EXERCISES = [f'bug_{lesson}' for lesson in range(4, 18)]
 
 
 def pytest_terminal_summary(terminalreporter):

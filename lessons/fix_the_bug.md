@@ -1,6 +1,6 @@
 # Fix the bug
 
-Ten small programs, one for each lesson from 4 to 13. Each has **one** mistake that every beginner makes. Repairing a program teaches at least
+Fourteen small programs, numbered from 4 to 17. The number is only a name: the table says which lesson helps. Each has **one** mistake that every beginner makes. Repairing a program teaches at least
 as much as writing one.
 
 **How it works**
@@ -24,11 +24,15 @@ python3 -m pytest
 | `bug_8` | the simulation | It says 2.7 m, but straight ahead the way is free for 3.4 m | [Lesson 8](08_lidar.md): degrees or radians? |
 | `bug_9` | the simulation | It crashes with `IndexError` | [Lesson 9](09_camera.md): which number comes first in a table? |
 | `bug_10` | the simulation | It says x = 3.1, but the box is at 3.7 | [Lesson 10](10_model_and_frames.md): on which side of `base_link` is the lidar? |
-| `bug_11` | the house | Turn once around: it says thousands of degrees | [Lesson 11](11_wheels_and_imu.md): speed is not an angle yet. What is missing? |
-| `bug_12` | the goal | It says that nothing is known at the start of the robot | [Lesson 12](12_making_a_map.md): where is the corner of the map? |
-| `bug_13` | the goal | Start it twice: the second time, it drives 2 m farther | [Lesson 13](13_going_to_a_goal.md): x = 2, measured from where? |
+| `bug_11` | the house | Turn once around: it says thousands of degrees | [Lesson 12](12_your_own_odometry.md): speed is not an angle yet. What is missing? |
+| `bug_12` | the goal | It says that nothing is known at the start of the robot | [Lesson 13](13_making_a_map.md): where is the corner of the map? |
+| `bug_13` | the goal | Start it twice: the second time, it drives 2 m farther | [Lesson 15](15_a_goal_from_your_program.md): x = 2, measured from where? |
+| `bug_14` | a recording of lesson 16 | It says many times too much | [Lesson 16](16_record_and_replay.md): a step goes from the last place to the next one |
+| `bug_15` | | The place is behind the box | [Lesson 17](17_see_and_drive.md): draw the robot, the box and the place on paper |
+| `bug_16` | the house | At a wall, the robot trembles | [Lesson 18](18_a_robot_that_decides.md): compare the two limits |
+| `bug_17` | | It wants to turn by 340 degrees | [Lesson 19](19_outdoors_with_gps.md): is there a shorter way around? |
 
 "The simulation" is `ros2 launch octagon_sim sim.launch.py`. "The house" is
 `ros2 launch robot_navigation house.launch.py`, and "the goal" is `ros2 launch robot_navigation goal.launch.py`.
 
-*Does `bug_11` say `No executable found`? Your copy is older than this bug. Add its line to `fix_the_bug/setup.py` yourself, as you did for bug 4, and build.*
+*Does a new bug say `No executable found`? Your copy is older than this bug. Add its line to `fix_the_bug/setup.py` yourself, as you did for bug 4, and build.*
