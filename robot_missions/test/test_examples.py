@@ -1,4 +1,4 @@
-"""Checks that the finished examples of part 4 work."""
+"""Checks that the finished examples of lessons 14 to 17 work."""
 import math
 
 from geometry_msgs.msg import Transform

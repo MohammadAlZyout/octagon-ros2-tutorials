@@ -131,6 +131,6 @@ python3 -m pytest -k patrol
 | Two Gazebo windows, or the robot does not start at x = 0 | An old simulation still runs. Closing the terminal window does not stop it. Run `pkill -f 'gz sim'`, and start again. Next time, stop with **Ctrl+C** |
 | The red points of the lidar are not on the walls | The robot is wrong about its place. Use **2D Pose Estimate** |
 
-**That was part 3.** Your robot knows where it is, draws a map, and drives to a goal by itself. These are the same programs that real robots use.
+Your robot now knows where it is, draws a map, and drives to a goal by itself. These are the same programs that real robots use.
 
 Next: [record and replay](14_record_and_replay.md).

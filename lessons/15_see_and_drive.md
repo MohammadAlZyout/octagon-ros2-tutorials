@@ -102,4 +102,6 @@ python3 -m pytest -k go_to_orange
 | Nav2 gives up | The place is too close to the box. Stop earlier |
 | The place is far away from the box | Row and column mixed up? The row comes first |
 
-Next: [a robot that decides](16_a_robot_that_decides.md).
+**That was part 3.** Your robot knows where it is, draws a map, remembers a drive, and goes to something that it sees.
+
+Next, in part 4: [a robot that decides](16_a_robot_that_decides.md).

@@ -37,13 +37,13 @@ ROS experience.
 | [11. Where am I? Wheels and IMU](lessons/11_wheels_and_imu.md) | Why wheels alone are wrong, and how to mix sensors | `my_odometry.py` |
 | [12. Making a map](lessons/12_making_a_map.md) | Draw the house with the lidar | `map_reader.py` |
 | [13. Going to a goal](lessons/13_going_to_a_goal.md) | The robot finds its own way | `patrol.py` |
+| [14. Record and replay](lessons/14_record_and_replay.md) | Keep every message of a drive, and look at it again | `trip_report.py` |
+| [15. See it, and drive there](lessons/15_see_and_drive.md) | From a pixel to a place on the map | `go_to_orange.py` |
 
 **Part 4: a robot with a mission**
 
 | Lesson | You learn | Exercise |
 |---|---|---|
-| [14. Record and replay](lessons/14_record_and_replay.md) | Keep every message of a drive, and look at it again | `trip_report.py` |
-| [15. See it, and drive there](lessons/15_see_and_drive.md) | From a pixel to a place on the map | `go_to_orange.py` |
 | [16. A robot that decides](lessons/16_a_robot_that_decides.md) | States, and when to change them | `night_guard.py` |
 | [17. Outdoors with GPS](lessons/17_outdoors_with_gps.md) | From latitude and longitude to meters | `gps_drive.py` |
 

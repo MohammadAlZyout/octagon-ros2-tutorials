@@ -99,6 +99,6 @@ python3 -m pytest -k gps_drive
 | It drives in the wrong direction | East is x, and north is y. In `atan2`, north comes first |
 | It drives too far to the east | The cosine is missing |
 
-**That was part 4.** Your robot remembers, sees, decides, and finds its way outdoors.
+**That was part 4.** Your robot decides by itself, and finds its way outdoors.
 
 Do you want to work with a real robot now? Then start slowly: wheels in the air first, a low speed, and one person at the emergency stop. Everything else, you already know.

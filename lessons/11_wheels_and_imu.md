@@ -5,7 +5,7 @@ counts how far its **wheels** turn, and an **IMU** feels how fast it turns.
 
 ## Install what part 3 needs
 
-Once, for lessons 11 to 13:
+Once, for lessons 11 to 15:
 
 ```bash
 sudo apt update
