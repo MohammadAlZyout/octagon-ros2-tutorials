@@ -543,7 +543,15 @@ The robot does not move yet. We only print. First look whether the numbers make 
 
 `Twist` is the message for movement. `linear.x` is forward, in meters per second. Everything that we don't fill in stays 0.
 
-**You should see** the robot drive to the orange box, and stop about 1 m before it. Now move the box in Gazebo: the robot follows.
+**You should see** the robot drive to the orange box, and stop about 1 m before it.
+
+Now move the box. In a third terminal, send this command to Gazebo:
+
+```bash
+gz service -s /world/room/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean --timeout 2000 --req 'name: "orange_box", position: {x: 4.8, z: 0.5}'
+```
+
+It says `data: true`, the box is 0.8 m further away, and the robot follows. With `x: 4.0`, the box is back in its old place.
 
 It looks only to the front. Never drive a real robot backward like this.
 
