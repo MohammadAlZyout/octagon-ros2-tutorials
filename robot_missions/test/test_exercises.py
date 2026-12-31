@@ -1,4 +1,4 @@
-"""Automatic checks for the exercises of lessons 14 to 17. You don't need to change this file.
+"""Automatic checks for the exercises of lessons 16 to 19. You don't need to change this file.
 
 An exercise is skipped until its file exists. Check one exercise with, for example:
 
@@ -61,7 +61,7 @@ def node_class(exercise):
     return classes[0]
 
 
-# ----- Lesson 14: trip_report -----
+# ----- Lesson 16: trip_report -----
 
 THERE_AND_BACK = [(0.0, 0.0, 0.0), (1.0, 0.3, 0.4), (2.0, 0.6, 0.8), (4.0, 0.0, 0.0)]
 
@@ -88,7 +88,7 @@ def test_trip_report_one_message():
     assert get_function('trip_report', 'average_speed')([(0.0, 1.0, 1.0)]) == 0.0, 'you cannot divide by 0 seconds'
 
 
-# ----- Lesson 15: go_to_orange -----
+# ----- Lesson 17: go_to_orange -----
 
 def picture(rows, columns):
     """Return a gray picture with an orange rectangle in it."""
@@ -123,7 +123,7 @@ def test_go_to_orange_node(ros):
     assert {'/camera/image', '/camera/depth_image'} <= topics, 'listen to the colors and to the distances'
 
 
-# ----- Lesson 16: night_guard -----
+# ----- Lesson 18: night_guard -----
 
 @pytest.mark.parametrize('state, battery, at_home, answer', [
     ('PATROL', 0.8, False, 'PATROL'), ('PATROL', 0.1, False, 'GO_HOME'),
@@ -165,7 +165,7 @@ def test_night_guard_goes_home(ros):
     assert len(goals) == waited, 'the battery is still empty. Stay at home until it is full'
 
 
-# ----- Lesson 17: gps_drive -----
+# ----- Lesson 19: gps_drive -----
 
 def test_gps_drive_meters():
     """From degrees to meters."""

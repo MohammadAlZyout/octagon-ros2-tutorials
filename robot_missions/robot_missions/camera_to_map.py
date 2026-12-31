@@ -1,4 +1,4 @@
-"""Lesson 15: where on the map is the thing in the middle of the camera image?
+"""Lesson 17: where on the map is the thing in the middle of the camera image?
 
     ros2 run robot_missions camera_to_map
 """

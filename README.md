@@ -34,20 +34,22 @@ ROS experience.
 
 | Lesson | You learn | Exercise |
 |---|---|---|
-| [11. Where am I? Wheels and IMU](lessons/11_wheels_and_imu.md) | Why wheels alone are wrong, and how to mix sensors | `my_odometry.py` |
-| [12. Making a map](lessons/12_making_a_map.md) | Draw the house with the lidar | `map_reader.py` |
-| [13. Going to a goal](lessons/13_going_to_a_goal.md) | The robot finds its own way | `patrol.py` |
-| [14. Record and replay](lessons/14_record_and_replay.md) | Keep every message of a drive, and look at it again | `trip_report.py` |
-| [15. See it, and drive there](lessons/15_see_and_drive.md) | From a pixel to a place on the map | `go_to_orange.py` |
+| [11. Where am I? Wheels and IMU](lessons/11_wheels_and_imu.md) | Why wheels alone are wrong, and how to mix sensors | |
+| [12. Your own odometry](lessons/12_your_own_odometry.md) | From two wheels to a position | `my_odometry.py` |
+| [13. Making a map](lessons/13_making_a_map.md) | Draw the house with the lidar | `map_reader.py` |
+| [14. Going to a goal](lessons/14_going_to_a_goal.md) | One click, and the robot finds its own way | |
+| [15. A goal from your program](lessons/15_a_goal_from_your_program.md) | Actions, and a night guard | `patrol.py` |
 
 **Part 4: a robot with a mission**
 
 | Lesson | You learn | Exercise |
 |---|---|---|
-| [16. A robot that decides](lessons/16_a_robot_that_decides.md) | States, and when to change them | `night_guard.py` |
-| [17. Outdoors with GPS](lessons/17_outdoors_with_gps.md) | From latitude and longitude to meters | `gps_drive.py` |
+| [16. Record and replay](lessons/16_record_and_replay.md) | Keep every message of a drive, and look at it again | `trip_report.py` |
+| [17. See it, and drive there](lessons/17_see_and_drive.md) | From a pixel to a place on the map | `go_to_orange.py` |
+| [18. A robot that decides](lessons/18_a_robot_that_decides.md) | States, and when to change them | `night_guard.py` |
+| [19. Outdoors with GPS](lessons/19_outdoors_with_gps.md) | From latitude and longitude to meters | `gps_drive.py` |
 
-**Extra: [fix the bug](lessons/fix_the_bug.md).** One small broken program for each lesson from 4 to 17. Can you repair them all?
+**Extra: [fix the bug](lessons/fix_the_bug.md).** Fourteen small broken programs. Can you repair them all?
 
 ## How to use a lesson page
 

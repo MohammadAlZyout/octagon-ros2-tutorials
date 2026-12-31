@@ -1,4 +1,4 @@
-"""Automatic checks for the exercises of lessons 11 to 13. You don't need to change this file.
+"""Automatic checks for the exercises of lessons 12, 13 and 15. You don't need to change this file.
 
 An exercise is skipped until its file exists. Check one exercise with, for example:
 
@@ -63,7 +63,7 @@ def node_class(exercise):
     return classes[0]
 
 
-# ----- Lesson 11: my_odometry -----
+# ----- Lesson 12: my_odometry -----
 
 def test_my_odometry_straight():
     """Both wheels turn once: the robot drives one circumference."""
@@ -105,7 +105,7 @@ def test_my_odometry_node(ros):
         assert kinds['/imu'] is Imu
 
 
-# ----- Lesson 12: map_reader -----
+# ----- Lesson 13: map_reader -----
 
 def small_map():
     """Return a map of 4 x 3 cells: a wall below, free above, and one unknown cell."""
@@ -148,7 +148,7 @@ def test_map_reader_node(ros):
     assert found[0].qos_profile.durability == DurabilityPolicy.TRANSIENT_LOCAL, 'use the QoS from the lesson'
 
 
-# ----- Lesson 13: patrol -----
+# ----- Lesson 15: patrol -----
 
 def test_patrol_places():
     """At least three places, all inside the house."""

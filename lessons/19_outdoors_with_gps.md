@@ -1,6 +1,6 @@
-# 17. Outdoors with GPS
+# 19. Outdoors with GPS
 
-In a park, there are no walls. The lidar finds almost nothing, so the map of lesson 12 does not help. But above you, there are satellites: the **GPS** tells you where on
+In a park, there are no walls. The lidar finds almost nothing, so the map of lesson 13 does not help. But above you, there are satellites: the **GPS** tells you where on
 Earth you are.
 
 ## A walk in the park

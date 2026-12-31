@@ -1,4 +1,4 @@
-# 16. A robot that decides
+# 18. A robot that decides
 
 A traffic light has three states: red, yellow, green. It is always in exactly **one** of them, and there are rules for the change. This idea is called a **state machine**, and
 it makes difficult robots simple.
@@ -41,7 +41,7 @@ With a second limit, there is a gap between "stop" and "go". This is called **hy
 
 ## Your turn: the night guard gets tired
 
-Your patrol of lesson 13 walks from room to room. But a real robot has a battery. We pretend one: it loses 1 % every second, and at home it gets full again.
+Your patrol of [lesson 15](15_a_goal_from_your_program.md) walks from room to room. But a real robot has a battery. We pretend one: it loses 1 % every second, and at home it gets full again.
 
 ```bash
 ros2 launch robot_navigation goal.launch.py
@@ -103,4 +103,4 @@ Bigger robots have hundreds of states. Then people use **behavior trees**. You a
 | It goes home, and never comes back | The timer is missing: nobody asks while it charges |
 | It drives, but not to a place | Is `wanderer` still running? Only one program may drive |
 
-Next: [outdoors with GPS](17_outdoors_with_gps.md).
+Next: [outdoors with GPS](19_outdoors_with_gps.md).

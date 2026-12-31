@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!-- A park without walls. The robot starts at (0, 0) and looks along +X, which is east here. +Y is north.
-     The three colored circles on the grass are the places of lesson 17. -->
+     The three colored circles on the grass are the places of lesson 19. -->
 <sdf version="1.10">
   <world name="park">
     <physics name="4ms" type="ignored">

@@ -1,4 +1,4 @@
-# 12. Making a map
+# 13. Making a map
 
 You enter a strange house with a pencil and paper. You draw the walls that you see, walk on, and draw again. To draw, you must know where you stand. To know
 where you stand, you look at your drawing. A robot does both at the same time. This is called **SLAM**: *simultaneous localization and mapping*.
@@ -150,4 +150,4 @@ What does it say about the inside of the box, and why? *(It is unknown. Light st
 | Walls are double, or crooked | You turned too fast. Stop everything, start again, and drive slower |
 | `Failed to spin map subscription` when you save | `mapping.launch.py` must still be running. Try once more |
 
-**Next:** a robot with a map can find its own way: [lesson 13, going to a goal](13_going_to_a_goal.md).
+**Next:** a robot with a map can find its own way: [lesson 14, going to a goal](14_going_to_a_goal.md).

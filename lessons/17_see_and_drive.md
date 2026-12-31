@@ -1,4 +1,4 @@
-# 15. See it, and drive there
+# 17. See it, and drive there
 
 "Bring me the orange box!" For that, a robot must connect everything you learned: the camera finds the box, the frames say where it is, and Nav2 drives there.
 
@@ -24,7 +24,7 @@ Four steps lead from the picture to the wheels:
 | 1. Find it | Image | Row and column | [Lesson 9](09_camera.md) |
 | 2. Measure it | Row, column, distance | A point, seen from the camera | New |
 | 3. Move it | A point, seen from the camera | A point on the map | [Lesson 10](10_model_and_frames.md) |
-| 4. Drive | A place before this point | The robot moves | [Lesson 13](13_going_to_a_goal.md) |
+| 4. Drive | A place before this point | The robot moves | [Lesson 15](15_a_goal_from_your_program.md) |
 
 ## The math you need: from a pixel to meters
 
@@ -102,6 +102,4 @@ python3 -m pytest -k go_to_orange
 | Nav2 gives up | The place is too close to the box. Stop earlier |
 | The place is far away from the box | Row and column mixed up? The row comes first |
 
-**That was part 3.** Your robot knows where it is, draws a map, remembers a drive, and goes to something that it sees.
-
-Next, in part 4: [a robot that decides](16_a_robot_that_decides.md).
+Next: [a robot that decides](18_a_robot_that_decides.md).

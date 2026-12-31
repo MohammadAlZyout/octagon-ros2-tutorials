@@ -1,4 +1,4 @@
-"""Lesson 16: a robot with two states. It drives until something is near, and then it turns until the way is free.
+"""Lesson 18: a robot with two states. It drives until something is near, and then it turns until the way is free.
 
     ros2 run robot_missions wanderer
 """

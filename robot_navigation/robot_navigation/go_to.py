@@ -1,4 +1,4 @@
-"""Lesson 13: send the robot to one place on the map, and wait until it is there.
+"""Lesson 15: send the robot to one place on the map, and wait until it is there.
 
     ros2 run robot_navigation go_to
 """

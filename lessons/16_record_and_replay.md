@@ -1,4 +1,4 @@
-# 14. Record and replay
+# 16. Record and replay
 
 Your robot did something strange, but only once. What happened? With a recording, you can look again, as often as you like. ROS 2 records **messages**, not
 pictures. Such a recording is called a **bag**.
@@ -120,4 +120,4 @@ python3 -m pytest -k trip_report
 | RViz shows nothing | Is **Fixed Frame** `odom`? Is `ros2 bag play` still running? |
 | `TF_OLD_DATA ignoring data from the past` | You started the replay again. Click **Reset** at the bottom left. Is the simulation still running? Stop it |
 
-Next: [see it, and drive there](15_see_and_drive.md).
+Next: [see it, and drive there](17_see_and_drive.md).

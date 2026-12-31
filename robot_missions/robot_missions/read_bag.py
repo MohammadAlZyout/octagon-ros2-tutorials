@@ -1,4 +1,4 @@
-"""Lesson 14: read a recording, and print where the robot was, once a second.
+"""Lesson 16: read a recording, and print where the robot was, once a second.
 
     ros2 run robot_missions read_bag ~/my_drive
 """

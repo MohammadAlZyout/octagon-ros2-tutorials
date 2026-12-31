@@ -1,4 +1,4 @@
-"""Lesson 17: print what the GPS says, once a second.
+"""Lesson 19: print what the GPS says, once a second.
 
     ros2 run robot_missions gps_position
 """

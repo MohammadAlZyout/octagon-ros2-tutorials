@@ -1,4 +1,4 @@
-"""Lesson 16: a pretended battery. It gets empty while the robot is away, and full again at its home, x=0 y=0.
+"""Lesson 18: a pretended battery. It gets empty while the robot is away, and full again at its home, x=0 y=0.
 
     ros2 run robot_missions battery
 """
