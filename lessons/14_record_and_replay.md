@@ -41,18 +41,16 @@ and more than 10 GB in an hour.
 
 ## Replay it
 
-Stop the simulation with **Ctrl+C**. There is no robot now! Then:
+Stop the simulation with **Ctrl+C**. There is no robot now! Then open RViz with the view of lesson 11:
 
 ```bash
-rviz2
+rviz2 -d ~/ros2_ws/src/octagon-ros2-tutorials/robot_navigation/config/position.rviz
 ```
 
 ```bash
 cd ~
 ros2 bag play my_drive
 ```
-
-In RViz, set **Fixed Frame** to `odom`, and add **TF** and **LaserScan** with the topic `/lidar/scan`, as in [lesson 8](08_lidar.md).
 
 **You should see** the robot drive again, exactly as before. RViz cannot tell the difference. No program can: a message is a message.
 
@@ -61,6 +59,9 @@ In RViz, set **Fixed Frame** to `odom`, and add **TF** and **LaserScan** with th
 | `ros2 bag play my_drive --rate 2` | Twice as fast |
 | `ros2 bag play my_drive --loop` | Again and again |
 | `ros2 bag play my_drive --start-offset 10` | Without the first 10 seconds |
+
+**The robot stands still the second time?** Every message has its time in it. The second replay starts at the beginning, so its messages are older than what RViz
+already knows, and RViz ignores them. Click **Reset** at the bottom left. Now RViz forgets the old times, and the robot drives.
 
 **Never replay speed commands to a real robot.** That is why `/cmd_vel` is not in our recording: whoever replays it would drive the robot.
 
@@ -117,6 +118,6 @@ python3 -m pytest -k trip_report
 | `Output folder 'my_drive' already exists` | Choose another name, for example `-o my_drive_2` |
 | `... is not in this recording` | You recorded other topics. Compare with the command above |
 | RViz shows nothing | Is **Fixed Frame** `odom`? Is `ros2 bag play` still running? |
-| RViz says that the messages are too old | The simulation still runs, or RViz saw a later time. Click **Reset** at the bottom left |
+| `TF_OLD_DATA ignoring data from the past` | You started the replay again. Click **Reset** at the bottom left. Is the simulation still running? Stop it |
 
 Next: [see it, and drive there](15_see_and_drive.md).
