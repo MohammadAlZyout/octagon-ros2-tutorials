@@ -28,6 +28,7 @@ ROS experience.
 | [8. Lidar](lessons/08_lidar.md) | Measure distances all around | `stop_before_wall.py` |
 | [9. Camera](lessons/09_camera.md) | Colors, distances and 3D points | `find_orange.py` |
 | [10. The robot model and frames](lessons/10_model_and_frames.md) | Where every measurement belongs | `obstacle_position.py` |
+| [Line by line](lessons/line_by_line.md) | Write a node from an empty file, and understand every library so far | `my_node.py`, `follow_me.py` |
 
 **Part 3: position, maps and goals**
 
