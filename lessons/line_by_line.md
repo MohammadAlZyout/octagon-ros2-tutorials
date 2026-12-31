@@ -3,7 +3,7 @@
 So far you read programs, copied them, and changed them. Now you write one, from an empty file. We add a few lines, run them, and look at what changed. Then
 come the next lines.
 
-**How to use this page:** type every line yourself, don't copy it. After each step, run the program. Watching the video? Pause it, write, run, and go on.
+**How to use this page:** type every line yourself, don't copy it. After each step, run the program. Take your time: write, run, look, and only then go on.
 
 In the code below, a green line with `+` is new, and a red line with `-` goes away. Don't type the `+`. Lost? The program after every step is in
 [line_by_line/steps](../line_by_line/steps).
