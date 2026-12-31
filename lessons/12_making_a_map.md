@@ -132,6 +132,8 @@ cd ~/ros2_ws/src/octagon-ros2-tutorials/robot_navigation
 python3 -m pytest -k map_reader
 ```
 
+The answer can take a few seconds. Stop the program with Ctrl+C.
+
 What does it say about the inside of the box, and why? *(It is unknown. Light stops at the outside.)*
 
 **Extra 1:** count the free cells. One cell is 0.05 × 0.05 = 0.0025 m². How large is the free floor of the house? Its three rooms have a little less than 80 m² together.
