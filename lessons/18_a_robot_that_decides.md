@@ -3,6 +3,40 @@
 A traffic light has three states: red, yellow, green. It is always in exactly **one** of them, and there are rules for the change. This idea is called a **state machine**, and
 it makes difficult robots simple.
 
+## First, a traffic light
+
+Make a folder for small experiments, and a new file:
+
+```bash
+mkdir -p ~/play && cd ~/play
+code traffic_light.py
+```
+
+Write it line by line:
+
+```python
+state = 'RED'
+for second in range(4):
+    print(state)
+    if state == 'RED':
+        state = 'GREEN'
+    if state == 'GREEN':
+        state = 'YELLOW'
+    if state == 'YELLOW':
+        state = 'RED'
+```
+
+```bash
+python3 traffic_light.py
+```
+
+**You see** `RED` four times. There is no error message, but it is wrong! Take the first second: the state is `RED`, so the first rule makes it `GREEN`. Then the second rule looks,
+finds `GREEN`, and makes it `YELLOW`. And the third rule makes it `RED` again. Three changes in one second.
+
+**Repair it:** in the second and third rule, write `elif` instead of `if`. `elif` means: look here only if no rule before was right.
+
+**You should see** `RED`, `GREEN`, `YELLOW`, `RED`.
+
 ## Two states
 
 ```bash
