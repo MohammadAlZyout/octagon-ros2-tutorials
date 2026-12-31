@@ -44,21 +44,21 @@ Write a program that adds up how far the turtle has driven, and prints it once a
 
 ### The math you need: the length of a step
 
-The turtle goes from one point to the next. How long is this step? Draw it as a triangle: first the way in x, then the way in y. The step is the long
+The turtle goes from one point to the next. How long is this step? Draw it as a triangle: first the distance in x, then the distance in y. The step is the long
 side. **Pythagoras** gives its length: square both short sides, add them, and take the square root.
 
 An example: from (1, 1) to (4, 5).
 
 ```text
-way in x:   4 - 1 = 3
-way in y:   5 - 1 = 4
-length:     square root of (3 × 3 + 4 × 4) = square root of 25 = 5
+distance in x:   4 - 1 = 3
+distance in y:   5 - 1 = 4
+length:          square root of (3 × 3 + 4 × 4) = square root of 25 = 5
 ```
 
 "Square" means a number times itself. "Square root" is the way back: the root of 25 is 5, because 5 × 5 = 25. In Python, `math.hypot(3, 4)` does all of
-it, and gives `5.0`. It does not matter if a way is negative, because a square never is.
+it, and gives `5.0`. It does not matter if a distance is negative, because a square never is.
 
-Many short straight steps, added together, are almost exactly the way along the curve.
+Many short straight steps, added together, are almost exactly the distance along the curve.
 
 **Check it:** run it together with `circle`. One full circle should add about 12.6, which is 2 × π × the radius: 6.28 × 2.
 
