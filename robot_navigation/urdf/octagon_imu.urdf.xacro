@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- The Octagon of part 2, and one more sensor: an IMU. It feels how fast the robot turns. -->
+<robot name="octagon" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find octagon_sim)/urdf/octagon.urdf.xacro"/>
+
+  <link name="imu_link">
+    <visual><geometry><box size="0.05 0.05 0.02"/></geometry><material name="orange"/></visual>
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/><child link="imu_link"/>
+    <origin xyz="0 0 0.09"/>
+  </joint>
+  <gazebo reference="imu_link">
+    <sensor name="imu" type="imu">
+      <topic>imu/data</topic>
+      <gz_frame_id>imu_link</gz_frame_id>
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <imu>
+        <!-- No sensor is perfect: every reading is a little wrong -->
+        <angular_velocity><z><noise type="gaussian"><mean>0</mean><stddev>0.005</stddev></noise></z></angular_velocity>
+      </imu>
+    </sensor>
+  </gazebo>
+
+  <!-- Only a simulation can do this: tell us where the robot really is -->
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_topic>/truth</odom_topic>
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_publish_frequency>20</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+</robot>

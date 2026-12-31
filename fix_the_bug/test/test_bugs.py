@@ -25,6 +25,9 @@ BROKEN = {
     'bug_8': '38787dd19ead50fe',
     'bug_9': 'c19f40c905af3bd5',
     'bug_10': '3a6a7b0227093865',
+    'bug_11': '24d1c1d08a45c75a',
+    'bug_12': '01119f4e41f31827',
+    'bug_13': '396ea1bb77fa1ac8',
 }
 
 
@@ -106,3 +109,22 @@ def test_bug_10():
     x, y = load('bug_10').in_base_link(2.0, math.pi / 2)
     assert (x, y) == pytest.approx((0.30, 2.0))
     assert load('bug_10').in_base_link(3.4, 0.0) == pytest.approx((3.7, 0.0))
+
+
+def test_bug_11():
+    """Turning speed times time is an angle."""
+    add_turn = load('bug_11').add_turn
+    assert add_turn(1.0, 0.5, 0.02) == pytest.approx(1.01)
+    assert add_turn(0.0, -2.0, 0.5) == pytest.approx(-1.0)
+
+
+def test_bug_12():
+    """The corner of the map is not at (0, 0)."""
+    assert load('bug_12').cell_of(0.02, 0.02, -2.0, -2.5, 0.05) == (40, 50)
+
+
+def test_bug_13():
+    """A place on the map must be measured on the map."""
+    goal = load('bug_13').make_goal(2.0, 0.5)
+    assert goal.header.frame_id == 'map'
+    assert (goal.pose.position.x, goal.pose.position.y) == (2.0, 0.5)
