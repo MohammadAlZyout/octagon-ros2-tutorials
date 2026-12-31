@@ -56,6 +56,18 @@
         <sim_time>true</sim_time>
         <real_time_factor>true</real_time_factor>
       </plugin>
+      <!-- The row of shapes: click one, and then a place on the floor -->
+      <plugin filename="Spawn" name="Spawn Entities">
+        <gz-gui><property type="bool" key="showTitleBar">false</property>
+          <property type="double" key="height">5</property><property type="double" key="width">5</property>
+          <property type="string" key="state">floating</property></gz-gui>
+      </plugin>
+      <plugin filename="Shapes" name="Shapes">
+        <gz-gui><property type="bool" key="showTitleBar">false</property><property type="bool" key="resizable">false</property>
+          <property type="double" key="x">0</property><property type="double" key="y">0</property>
+          <property type="double" key="height">51</property><property type="double" key="width">250</property>
+          <property type="string" key="state">floating</property></gz-gui>
+      </plugin>
     </gui>
 
     <light type="directional" name="sun">

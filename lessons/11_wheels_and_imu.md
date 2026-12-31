@@ -151,8 +151,10 @@ python3 -m pytest -k my_odometry
 
 | You see | Do this |
 |---|---|
-| `Package 'robot_navigation' not found` | Build again, and open a new terminal |
+| `Package 'robot_navigation' not found` | Build again, and read the last lines: did every package finish? Then open a new terminal |
+| The build stops with `can't copy ...: doesn't exist` | You deleted or renamed a file that was built before. In the **Files** app, delete the folder of that package in `ros2_ws/build`, and build again |
 | `package 'robot_localization' not found` | Do the install step at the top of this page |
+| Two Gazebo windows, or the robot does not start at x = 0 | An old simulation still runs. Closing the terminal window does not stop it. Run `pkill -f 'gz sim'`, and start again. Next time, stop with **Ctrl+C** |
 | `Waiting for /odom, ...` and nothing else | The simulation is not running, or it is paused. Press play in Gazebo |
 | The green line is missing | Start `compare_positions`, and drive a little |
 

@@ -36,20 +36,6 @@ Visualization Manager:
       Color: 255; 60; 60
       Size (Pixels): 6
       Style: Points
-    - Class: rviz_default_plugins/TF
-      Name: Frames
-      Enabled: true
-      Show Names: true
-      Show Arrows: false
-      Marker Scale: 1
-      Frames:
-        All Enabled: false
-        map:
-          Value: true
-        odom:
-          Value: true
-        base_link:
-          Value: true
   Global Options:
     Background Color: 112; 124; 140
     Fixed Frame: map

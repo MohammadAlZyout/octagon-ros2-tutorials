@@ -128,6 +128,7 @@ python3 -m pytest -k patrol
 | `Nav2 does not take this goal` | It is not ready. Wait for `Managed nodes are active` |
 | `Going to ...`, and then nothing | Is `goal.launch.py` running? `go_to` waits for it |
 | `Nav2 gave up`, or `Failed to create plan` | The goal is in a wall, too close to one, or outside of the map |
+| Two Gazebo windows, or the robot does not start at x = 0 | An old simulation still runs. Closing the terminal window does not stop it. Run `pkill -f 'gz sim'`, and start again. Next time, stop with **Ctrl+C** |
 | The red points of the lidar are not on the walls | The robot is wrong about its place. Use **2D Pose Estimate** |
 
 **That was part 3.** Your robot knows where it is, draws a map, and drives to a goal by itself. These are the same programs that real robots use.

@@ -122,7 +122,8 @@ keep = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 self.create_subscription(OccupancyGrid, '/map', self.on_map, keep)
 ```
 
-**Check it:**
+**Check it**, after you drove through the house. At the very start, even the place under the robot is unknown: the lidar sits in front, and looks
+ahead.
 
 ```bash
 ros2 run robot_navigation map_reader --ros-args -p x:=0.0 -p y:=0.0        # the start: free
@@ -142,6 +143,7 @@ What does it say about the inside of the box, and why? *(It is unknown. Light st
 | You see | Do this |
 |---|---|
 | RViz says `Frame [map] does not exist` | Wait a few seconds. It goes away with the first map |
+| Two Gazebo windows, or the robot does not start at x = 0 | An old simulation still runs. Closing the terminal window does not stop it. Run `pkill -f 'gz sim'`, and start again. Next time, stop with **Ctrl+C** |
 | The map does not grow | It adds a scan only after 20 cm, or after a small turn. Drive on |
 | Walls are double, or crooked | You turned too fast. Stop everything, start again, and drive slower |
 | `Failed to spin map subscription` when you save | `mapping.launch.py` must still be running. Try once more |

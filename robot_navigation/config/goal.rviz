@@ -67,8 +67,8 @@ Visualization Manager:
         Value: /particle_cloud
         Reliability Policy: Best Effort
       Color: 80; 120; 255
-      Max Arrow Length: 0.2
-      Min Arrow Length: 0.03
+      Max Arrow Length: 0.5
+      Min Arrow Length: 0.15
       Shape: Arrow (Flat)
   Global Options:
     Background Color: 112; 124; 140
