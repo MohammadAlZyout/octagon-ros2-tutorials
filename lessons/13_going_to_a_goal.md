@@ -132,3 +132,5 @@ python3 -m pytest -k patrol
 | The red points of the lidar are not on the walls | The robot is wrong about its place. Use **2D Pose Estimate** |
 
 **That was part 3.** Your robot knows where it is, draws a map, and drives to a goal by itself. These are the same programs that real robots use.
+
+Next: [record and replay](14_record_and_replay.md).

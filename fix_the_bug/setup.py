@@ -29,6 +29,10 @@ setup(
             'bug_11 = fix_the_bug.bug_11:main',
             'bug_12 = fix_the_bug.bug_12:main',
             'bug_13 = fix_the_bug.bug_13:main',
+            'bug_14 = fix_the_bug.bug_14:main',
+            'bug_15 = fix_the_bug.bug_15:main',
+            'bug_16 = fix_the_bug.bug_16:main',
+            'bug_17 = fix_the_bug.bug_17:main',
         ],
     },
 )

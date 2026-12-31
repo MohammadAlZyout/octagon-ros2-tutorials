@@ -37,7 +37,16 @@ ROS experience.
 | [12. Making a map](lessons/12_making_a_map.md) | Draw the house with the lidar | `map_reader.py` |
 | [13. Going to a goal](lessons/13_going_to_a_goal.md) | The robot finds its own way | `patrol.py` |
 
-**Extra: [fix the bug](lessons/fix_the_bug.md).** One small broken program for each lesson from 4 to 13. Can you repair them all?
+**Part 4: a robot with a mission**
+
+| Lesson | You learn | Exercise |
+|---|---|---|
+| [14. Record and replay](lessons/14_record_and_replay.md) | Keep every message of a drive, and look at it again | `trip_report.py` |
+| [15. See it, and drive there](lessons/15_see_and_drive.md) | From a pixel to a place on the map | `go_to_orange.py` |
+| [16. A robot that decides](lessons/16_a_robot_that_decides.md) | States, and when to change them | `night_guard.py` |
+| [17. Outdoors with GPS](lessons/17_outdoors_with_gps.md) | From latitude and longitude to meters | `gps_drive.py` |
+
+**Extra: [fix the bug](lessons/fix_the_bug.md).** One small broken program for each lesson from 4 to 17. Can you repair them all?
 
 ## How to use a lesson page
 
@@ -58,7 +67,7 @@ The same page has a link to share your progress on LinkedIn or Facebook, in Engl
 
 There are no deadlines: start any time, and try as often as you like. New lessons come into your copy with **Actions > Get new lessons > Run workflow**.
 
-The same check runs on your computer, in the folder `python_basics`, `turtle_basics`, `robot_basics` or `robot_navigation`:
+The same check runs on your computer, in the folder `python_basics`, `turtle_basics`, `robot_basics`, `robot_navigation` or `robot_missions`:
 
 ```bash
 cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics

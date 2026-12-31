@@ -1,6 +1,6 @@
 # Fix the bug
 
-Ten small programs, one for each lesson from 4 to 13. Each has **one** mistake that every beginner makes. Repairing a program teaches at least
+Fourteen small programs, one for each lesson from 4 to 17. Each has **one** mistake that every beginner makes. Repairing a program teaches at least
 as much as writing one.
 
 **How it works**
@@ -27,8 +27,12 @@ python3 -m pytest
 | `bug_11` | the house | Turn once around: it says thousands of degrees | [Lesson 11](11_wheels_and_imu.md): speed is not an angle yet. What is missing? |
 | `bug_12` | the goal | It says that nothing is known at the start of the robot | [Lesson 12](12_making_a_map.md): where is the corner of the map? |
 | `bug_13` | the goal | Start it twice: the second time, it drives 2 m farther | [Lesson 13](13_going_to_a_goal.md): x = 2, measured from where? |
+| `bug_14` | a recording of lesson 14 | It says many times too much | [Lesson 14](14_record_and_replay.md): a step goes from the last place to the next one |
+| `bug_15` | | The place is behind the box | [Lesson 15](15_see_and_drive.md): draw the robot, the box and the place on paper |
+| `bug_16` | the house | At a wall, the robot trembles | [Lesson 16](16_a_robot_that_decides.md): compare the two limits |
+| `bug_17` | | It wants to turn by 340 degrees | [Lesson 17](17_outdoors_with_gps.md): is there a shorter way around? |
 
 "The simulation" is `ros2 launch octagon_sim sim.launch.py`. "The house" is
 `ros2 launch robot_navigation house.launch.py`, and "the goal" is `ros2 launch robot_navigation goal.launch.py`.
 
-*Does `bug_11` say `No executable found`? Your copy is older than this bug. Add its line to `fix_the_bug/setup.py` yourself, as you did for bug 4, and build.*
+*Does a new bug say `No executable found`? Your copy is older than this bug. Add its line to `fix_the_bug/setup.py` yourself, as you did for bug 4, and build.*

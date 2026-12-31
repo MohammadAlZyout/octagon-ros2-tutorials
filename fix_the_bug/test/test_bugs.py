@@ -28,6 +28,10 @@ BROKEN = {
     'bug_11': '24d1c1d08a45c75a',
     'bug_12': '01119f4e41f31827',
     'bug_13': '396ea1bb77fa1ac8',
+    'bug_14': '49604f70b7822d9b',
+    'bug_15': 'f6e6afd83ddcf2b8',
+    'bug_16': '888348416306b51b',
+    'bug_17': '259be9fbd3669ff3',
 }
 
 
@@ -128,3 +132,32 @@ def test_bug_13():
     goal = load('bug_13').make_goal(2.0, 0.5)
     assert goal.header.frame_id == 'map'
     assert (goal.pose.position.x, goal.pose.position.y) == (2.0, 0.5)
+
+
+def test_bug_14():
+    """There and back is a way of 2 m."""
+    rows = [(0, 0.0, 0.0), (1, 0.5, 0.0), (2, 1.0, 0.0), (3, 0.5, 0.0), (4, 0.0, 0.0)]
+    assert load('bug_14').distance_driven(rows) == pytest.approx(2.0)
+
+
+def test_bug_15():
+    """The place must be on the side of the robot."""
+    stop_before = load('bug_15').stop_before
+    assert stop_before(0.0, 0.0, 3.0, 0.0, 1.0) == pytest.approx((2.0, 0.0))
+    assert stop_before(1.0, 1.0, 1.0, 4.0, 1.0) == pytest.approx((1.0, 3.0))
+
+
+def test_bug_16():
+    """After a turn, the way must be clearly free, not only a little."""
+    next_state = load('bug_16').next_state
+    assert next_state('DRIVE', 0.7) == 'TURN'
+    assert next_state('TURN', 0.9) == 'TURN', 'at 0.9 m, it drives again, and a moment later it has to turn again'
+    assert next_state('TURN', 3.0) == 'DRIVE'
+
+
+def test_bug_17():
+    """Never more than half a circle."""
+    turn_needed = load('bug_17').turn_needed
+    assert turn_needed(170, -170) == pytest.approx(-20)
+    assert turn_needed(-170, 170) == pytest.approx(20)
+    assert turn_needed(90, 0) == pytest.approx(90)

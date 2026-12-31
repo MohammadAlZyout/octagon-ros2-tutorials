@@ -30,7 +30,12 @@ def load(exercise):
     """Import your file, or skip the test if it does not exist yet."""
     if not (FOLDER / f'{exercise}.py').exists():
         pytest.skip(f'{exercise}.py does not exist yet')
-    return importlib.import_module(f'robot_navigation.{exercise}')
+    try:
+        return importlib.import_module(f'robot_navigation.{exercise}')
+    except ModuleNotFoundError as error:
+        if error.name and error.name.startswith('nav2_msgs'):
+            pytest.skip('Nav2 is not installed here')
+        raise
 
 
 def get_function(exercise, name):
