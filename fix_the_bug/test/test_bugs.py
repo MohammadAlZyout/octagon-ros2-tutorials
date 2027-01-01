@@ -35,6 +35,7 @@ BROKEN = {
     'bug_18': '4ea13902045b403f',
     'bug_19': '2990590b208f3b68',
     'bug_20': 'e08981e89453e7bb',
+    'bug_21': 'd1fc1fe934ea3362',
 }
 
 
@@ -186,3 +187,10 @@ def test_bug_20():
     distance = load('bug_20').distance
     assert distance(10) == pytest.approx(2.724)
     assert distance(20) == pytest.approx(1.362)
+
+
+def test_bug_21():
+    """A small difference is good. And the best partner must be much better than the second best."""
+    is_sure = load('bug_21').is_sure
+    assert is_sure(40, 210)
+    assert not is_sure(180, 185)

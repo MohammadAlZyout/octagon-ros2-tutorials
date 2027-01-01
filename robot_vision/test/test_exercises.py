@@ -1,8 +1,8 @@
-"""Automatic checks for the exercises of lessons 20 to 22. You don't need to change this file.
+"""Automatic checks for the exercises of lessons 20 to 23. You don't need to change this file.
 
 An exercise is skipped until its file exists. Check it with:
 
-    python3 -m pytest -k safety_box         (or low_things, or find_jump)
+    python3 -m pytest -k safety_box         (or low_things, find_jump, two_rays)
 
 They need no GPU.
 """
@@ -155,3 +155,53 @@ def test_find_jump_edge():
     left, right = two_pictures(2)
     found = get_function('find_jump', 'find_jump')(left, right, 30, 10)
     assert found == 2, 'never look outside of the right picture: a negative column counts from the other end'
+
+
+def two_rays(place1, ray1, place2, ray2):
+    """Ask your function."""
+    return get_function('two_rays', 'meet')(*(np.array(v, dtype=float) for v in (place1, ray1, place2, ray2)))
+
+
+def test_two_rays_flat():
+    """The example of the lesson: both rays are 1 m above the floor."""
+    answer = two_rays((0, 0, 1), (1, 1, 0), (2, 0, 1), (-1, 1, 0))
+    assert answer is not None, 'these two rays meet'
+    point, gap = answer
+    assert point == pytest.approx((1, 1, 1), abs=0.001)
+    assert gap == pytest.approx(0, abs=0.001)
+
+
+@pytest.mark.parametrize('point', [(0.5, 2, 0.3), (-1, 1, 1.2), (3, 4, 0)])
+def test_two_rays_space(point):
+    """Any place in the room. A ray may have any length: only its direction counts."""
+    place1, place2 = np.array((0, 0, 0.85)), np.array((1, -0.2, 0.85))
+    answer = two_rays(place1, 0.1 * (point - place1), place2, 7 * (point - place2))
+    assert answer is not None, 'these two rays meet'
+    assert answer[0] == pytest.approx(point, abs=0.001)
+
+
+def test_two_rays_gap():
+    """One ray goes 10 cm above the other one. The point is in the middle."""
+    answer = two_rays((0, 0, 1), (1, 1, 0), (2, 0, 1.1), (-1, 1, 0))
+    assert answer is not None, 'real rays never meet exactly, so a small gap is no mistake'
+    point, gap = answer
+    assert point == pytest.approx((1, 1, 1.05), abs=0.001)
+    assert gap == pytest.approx(0.1, abs=0.001)
+
+
+@pytest.mark.parametrize('degrees', [0, 0.3])
+def test_two_rays_parallel(degrees):
+    """Both cameras look in almost the same direction: a tiny mistake moves the point by many meters."""
+    angle = np.radians(90 + degrees)
+    assert two_rays((0, 0, 1), (0, 1, 0), (1, 0, 1), (np.cos(angle), np.sin(angle), 0)) is None
+
+
+def test_two_rays_small_angle():
+    """5 degrees are enough."""
+    angle = np.radians(95)
+    assert two_rays((0, 0, 1), (0, 1, 0), (1, 0, 1), (np.cos(angle), np.sin(angle), 0)) is not None
+
+
+def test_two_rays_behind():
+    """These lines meet behind the cameras. No camera sees behind itself."""
+    assert two_rays((0, 0, 1), (-1, -1, 0), (2, 0, 1), (1, -1, 0)) is None

@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<!-- A garden with an old stone head, 1.92 m to the left of the robot. So it is the middle of a circle. -->
+<sdf version="1.10">
+  <world name="garden">
+    <physics name="4ms" type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+
+    <!-- The Gazebo window: only the 3D view, a play button and the speed -->
+    <gui fullscreen="0">
+      <plugin filename="MinimalScene" name="3D View">
+        <gz-gui><title>3D View</title><property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property></gz-gui>
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <ambient_light>0.5 0.5 0.5</ambient_light>
+        <background_color>0.75 0.82 0.9</background_color>
+        <camera_pose>2.5 -1.0 1.9 0 0.42 2.33</camera_pose>
+      </plugin>
+      <plugin filename="GzSceneManager" name="Scene Manager">
+        <gz-gui><property type="bool" key="showTitleBar">false</property>
+          <property type="double" key="height">5</property><property type="double" key="width">5</property>
+          <property type="string" key="state">floating</property></gz-gui>
+      </plugin>
+      <plugin filename="InteractiveViewControl" name="Interactive view control">
+        <gz-gui><property type="bool" key="showTitleBar">false</property>
+          <property type="double" key="height">5</property><property type="double" key="width">5</property>
+          <property type="string" key="state">floating</property></gz-gui>
+      </plugin>
+      <plugin filename="CameraTracking" name="Camera Tracking">
+        <gz-gui><property type="bool" key="showTitleBar">false</property>
+          <property type="double" key="height">5</property><property type="double" key="width">5</property>
+          <property type="string" key="state">floating</property></gz-gui>
+      </plugin>
+      <plugin filename="WorldControl" name="World control">
+        <gz-gui><property type="bool" key="showTitleBar">false</property><property type="bool" key="resizable">false</property>
+          <property type="double" key="height">72</property><property type="double" key="width">170</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View"><line own="left" target="left"/><line own="bottom" target="bottom"/></anchors></gz-gui>
+        <play_pause>true</play_pause>
+        <step>true</step>
+        <start_paused>true</start_paused>
+      </plugin>
+      <plugin filename="WorldStats" name="World stats">
+        <gz-gui><property type="bool" key="showTitleBar">false</property><property type="bool" key="resizable">false</property>
+          <property type="double" key="height">110</property><property type="double" key="width">290</property>
+          <property type="string" key="state">floating</property>
+          <anchors target="3D View"><line own="right" target="right"/><line own="bottom" target="bottom"/></anchors></gz-gui>
+        <sim_time>true</sim_time>
+        <real_time_factor>true</real_time_factor>
+      </plugin>
+    </gui>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>0.4 0.2 -0.9</direction>
+    </light>
+
+    <model name="floor">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry></collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>9 9</size></plane></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>garden.jpg</albedo_map><metalness>0</metalness><roughness>1</roughness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="stone_head">
+      <static>true</static>
+      <pose>0 1.92 0 0 0 -1.57</pose>
+      <link name="link">
+        <collision name="collision"><pose>0 0 0.6 0 0 0</pose>
+          <geometry><cylinder><radius>0.36</radius><length>1.2</length></cylinder></geometry></collision>
+        <visual name="visual">
+          <geometry><mesh><uri>stone_head.obj</uri></mesh></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse><pbr><metal><albedo_map>stone_head.jpg</albedo_map><metalness>0</metalness><roughness>1</roughness></metal></pbr></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

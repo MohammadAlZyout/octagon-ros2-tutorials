@@ -6,8 +6,10 @@
   <maintainer email="TODO@example.com">Mohammad S. Alzyout</maintainer>
   <license>Apache-2.0</license>
 
+  <exec_depend>nav_msgs</exec_depend>
   <exec_depend>octagon_sim</exec_depend>
   <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
   <exec_depend>rclpy</exec_depend>
   <exec_depend>robot_basics</exec_depend>
   <exec_depend>rviz2</exec_depend>
