@@ -193,3 +193,5 @@ Read it slowly: shift the whole right picture, subtract, and add up every piece.
 | The result changes wildly | Did you subtract `uint8` numbers? Use `gray` first |
 | `operands could not be broadcast together` | The two pieces have different sizes: one of them is outside of the picture |
 | The simulation is slow | Three cameras are much work. Start it with `headless:=true`: then there is no Gazebo window |
+
+Next: [from many photos to 3D](23_photos_to_3d.md).

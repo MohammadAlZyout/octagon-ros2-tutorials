@@ -29,10 +29,12 @@ setup(
             'cpu_gpu = robot_vision.cpu_gpu:main',
             'depth_to_cloud = robot_vision.depth_to_cloud:main',
             'two_eyes = robot_vision.two_eyes:main',
+            'photo_points = robot_vision.photo_points:main',
             # Your turn. Each command works once you create its file.
             'safety_box = robot_vision.safety_box:main',
             'low_things = robot_vision.low_things:main',
             'find_jump = robot_vision.find_jump:main',
+            'two_rays = robot_vision.two_rays:main',
         ],
     },
 )

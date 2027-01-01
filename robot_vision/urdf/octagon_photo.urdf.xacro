@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!-- The Octagon of part 2, and a photo camera that looks to the left. -->
+<robot name="octagon" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find octagon_sim)/urdf/octagon.urdf.xacro"/>
+
+  <link name="photo_link">
+    <visual><geometry><box size="0.05 0.13 0.09"/></geometry><material name="black"/></visual>
+    <visual><origin xyz="0.04 0 0" rpy="0 ${pi / 2} 0"/><geometry><cylinder radius="0.03" length="0.05"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0 0 -0.11"/><geometry><cylinder radius="0.012" length="0.14"/></geometry><material name="aluminum"/></visual>
+  </link>
+  <!-- 0.85 m above the floor. Turned by 90 degrees to the left, and 8 degrees down -->
+  <joint name="photo_joint" type="fixed">
+    <parent link="base_link"/><child link="photo_link"/>
+    <origin xyz="0 0.20 0.85" rpy="0 ${radians(8)} ${radians(90)}"/>
+  </joint>
+  <gazebo reference="photo_link">
+    <sensor name="photo" type="camera">
+      <topic>photo/image</topic>
+      <gz_frame_id>photo_link</gz_frame_id>
+      <always_on>true</always_on>
+      <update_rate>4</update_rate>
+      <camera>
+        <horizontal_fov>${radians(60)}</horizontal_fov>
+        <image><width>800</width><height>600</height><format>R8G8B8</format></image>
+        <clip><near>0.05</near><far>30</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+</robot>
