@@ -32,6 +32,7 @@ BROKEN = {
     'bug_15': 'f6e6afd83ddcf2b8',
     'bug_16': '888348416306b51b',
     'bug_17': '259be9fbd3669ff3',
+    'bug_18': '4ea13902045b403f',
 }
 
 
@@ -161,3 +162,10 @@ def test_bug_17():
     assert turn_needed(170, -170) == pytest.approx(-20)
     assert turn_needed(-170, 170) == pytest.approx(20)
     assert turn_needed(90, 0) == pytest.approx(90)
+
+
+def test_bug_18():
+    """Less time means faster: more than 1."""
+    times_faster = load('bug_18').times_faster
+    assert times_faster(10.0, 2.0) == pytest.approx(5)
+    assert times_faster(1.0, 4.0) == pytest.approx(0.25)

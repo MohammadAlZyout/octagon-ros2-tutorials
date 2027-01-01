@@ -49,7 +49,13 @@ ROS experience.
 | [18. A robot that decides](lessons/18_a_robot_that_decides.md) | States, and when to change them | `night_guard.py` |
 | [19. Outdoors with GPS](lessons/19_outdoors_with_gps.md) | From latitude and longitude to meters | `gps_drive.py` |
 
-**Extra: [fix the bug](lessons/fix_the_bug.md).** Fourteen small broken programs. Can you repair them all?
+**Part 5: the GPU and 3D vision**
+
+| Lesson | You learn | Exercise |
+|---|---|---|
+| [20. CPU and GPU](lessons/20_cpu_and_gpu.md) | Why a graphics card is fast, and when it is not | `safety_box.py` |
+
+**Extra: [fix the bug](lessons/fix_the_bug.md).** Fifteen small broken programs. Can you repair them all?
 
 ## How to use a lesson page
 
@@ -70,7 +76,7 @@ The same page has a link to share your progress on LinkedIn or Facebook, in Engl
 
 There are no deadlines: start any time, and try as often as you like. New lessons come into your copy with **Actions > Get new lessons > Run workflow**.
 
-The same check runs on your computer, in the folder `python_basics`, `turtle_basics`, `robot_basics`, `robot_navigation` or `robot_missions`:
+The same check runs on your computer, in the folder `python_basics`, `turtle_basics`, `robot_basics`, `robot_navigation`, `robot_missions` or `robot_vision`:
 
 ```bash
 cd ~/ros2_ws/src/octagon-ros2-tutorials/turtle_basics
