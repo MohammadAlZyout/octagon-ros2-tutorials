@@ -225,3 +225,5 @@ python3 -m pytest -k two_rays
 | The cloud has two heads | The robot drove into something, so the wheels are wrong. Start the simulation and `photo_points` again |
 | COLMAP says `No good initial image pair found` | Too few photos, or they don't overlap. Drive the whole circle |
 | The COLMAP window is white | Click **Render > Reset view** |
+
+Next: [a neural network learns the stone head](24_nerf.md).

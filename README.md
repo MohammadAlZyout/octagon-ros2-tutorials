@@ -57,8 +57,9 @@ ROS experience.
 | [21. From a picture to 3D](lessons/21_from_a_picture_to_3d.md) | All pixels become points, and a low box the lidar misses | `low_things.py` |
 | [22. Two eyes](lessons/22_two_eyes.md) | Two normal cameras measure the distance | `find_jump.py` |
 | [23. From many photos to 3D](lessons/23_photos_to_3d.md) | Drive around a stone head, and build a 3D model from the photos | `two_rays.py` |
+| [24. A neural network learns the stone head](lessons/24_nerf.md) | Teach a small network with photos, and look from places where no camera was | `ray_color.py` |
 
-**Extra: [fix the bug](lessons/fix_the_bug.md).** Eighteen small broken programs. Can you repair them all?
+**Extra: [fix the bug](lessons/fix_the_bug.md).** Nineteen small broken programs. Can you repair them all?
 
 ## How to use a lesson page
 

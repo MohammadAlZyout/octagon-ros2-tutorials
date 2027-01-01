@@ -1,6 +1,6 @@
 # Fix the bug
 
-Eighteen small programs, numbered from 4 to 21. The number is only a name: the table says which lesson helps. Each has **one** mistake that every beginner makes. Repairing a program teaches at least
+Nineteen small programs, numbered from 4 to 22. The number is only a name: the table says which lesson helps. Each has **one** mistake that every beginner makes. Repairing a program teaches at least
 as much as writing one.
 
 **How it works**
@@ -35,6 +35,7 @@ python3 -m pytest
 | `bug_19` | | The floor is above the camera, and the lamp below it | [Lesson 21](21_from_a_picture_to_3d.md): where is row 0? |
 | `bug_20` | | The box is 272 m away, in a room of 8 m | [Lesson 22](22_two_eyes.md): which unit has each number? |
 | `bug_21` | | It keeps the grass, and throws the nose away | [Lesson 23](23_photos_to_3d.md): which pairs are sure? |
+| `bug_22` | | The more it learns, the worse it gets | [Lesson 24](24_nerf.md): which way is downhill? |
 
 "The simulation" is `ros2 launch octagon_sim sim.launch.py`. "The house" is
 `ros2 launch robot_navigation house.launch.py`, and "the goal" is `ros2 launch robot_navigation goal.launch.py`.
