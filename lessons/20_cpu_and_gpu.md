@@ -180,3 +180,5 @@ Everything a GPU calculates, a CPU can calculate as well. The question is how lo
 | `Out of memory` | The cloud does not fit into the memory of your card. Take fewer points |
 | The first run is very slow | That is normal. Only the next ones count |
 | `The truth value of an array ... is ambiguous` | Write `&` instead of `and`, and brackets around each part |
+
+Next: [from a picture to 3D](21_from_a_picture_to_3d.md).

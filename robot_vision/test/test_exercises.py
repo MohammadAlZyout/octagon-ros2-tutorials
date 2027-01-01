@@ -1,10 +1,10 @@
-"""Automatic checks for the exercise of lesson 20. You don't need to change this file.
+"""Automatic checks for the exercises of lessons 20 and 21. You don't need to change this file.
 
 An exercise is skipped until its file exists. Check it with:
 
-    python3 -m pytest -k safety_box
+    python3 -m pytest -k safety_box         (or low_things)
 
-It needs no GPU.
+They need no GPU.
 """
 import importlib
 from pathlib import Path
@@ -72,3 +72,45 @@ def test_safety_box_fast():
     start = time.perf_counter()
     function(cloud)
     assert time.perf_counter() - start < 0.5, 'Too slow. Is there a loop over the points?'
+
+
+def test_low_things_level():
+    """The camera is 0.71 m high and looks 15 degrees down. This point is on the floor."""
+    ahead = 0.71 / np.sin(np.radians(15))
+    x, y, z = get_function('low_things', 'level')(rows((ahead, 0.5, 0)))[:, 0]
+    assert z == pytest.approx(0, abs=0.01), 'this point is on the floor: check the turn, and then the shift up'
+    assert x == pytest.approx(2.95, abs=0.01), 'check the turn, and then the shift ahead'
+    assert y == pytest.approx(0.5, abs=0.01), 'left and right do not change'
+
+
+def test_low_things_level_camera():
+    """The camera itself: no turn, only the shift."""
+    x, y, z = get_function('low_things', 'level')(rows((0, 0, 0)))[:, 0]
+    assert (x, y, z) == pytest.approx((0.30, 0, 0.71), abs=0.001)
+
+
+@pytest.mark.parametrize('place, point', [
+    ('the floor', (2, 0, 0.0)),
+    ('the lidar sees it', (2, 0, 0.6)),
+    ('behind the robot', (-1, 0, 0.2)),
+    ('too far away', (4, 0, 0.2)),
+    ('at the side', (2, 2, 0.2)),
+])
+def test_low_things_outside(place, point):
+    """Nothing low in front of the robot."""
+    answer = get_function('low_things', 'low_things')(rows(*[point] * 30))
+    assert answer is None, f'{place}: this does not count'
+
+
+def test_low_things_nearest():
+    """The nearest low point, with its own y."""
+    far, near = [(2.5, 1.0, 0.1)] * 30, [(1.5, -0.5, 0.2)] * 30
+    floor = [(0.5, 0.0, 0.0)] * 30
+    answer = get_function('low_things', 'low_things')(rows(*far, *near, *floor))
+    assert answer is not None, 'there are two low things'
+    assert tuple(answer) == pytest.approx((1.5, -0.5))
+
+
+def test_low_things_accident():
+    """Three wrong points are not a thing."""
+    assert get_function('low_things', 'low_things')(rows(*[(2, 0, 0.2)] * 3)) is None

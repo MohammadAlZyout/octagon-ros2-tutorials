@@ -33,6 +33,7 @@ BROKEN = {
     'bug_16': '888348416306b51b',
     'bug_17': '259be9fbd3669ff3',
     'bug_18': '4ea13902045b403f',
+    'bug_19': '2990590b208f3b68',
 }
 
 
@@ -169,3 +170,11 @@ def test_bug_18():
     times_faster = load('bug_18').times_faster
     assert times_faster(10.0, 2.0) == pytest.approx(5)
     assert times_faster(1.0, 4.0) == pytest.approx(0.25)
+
+
+def test_bug_19():
+    """Row 0 is at the top. So a pixel in a high row is below the camera."""
+    height_of = load('bug_19').height_of
+    assert height_of(233.5, 2.0) == pytest.approx(-1)
+    assert height_of(6.5, 2.0) == pytest.approx(1)
+    assert height_of(120, 5.0) == pytest.approx(0)

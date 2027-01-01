@@ -54,8 +54,9 @@ ROS experience.
 | Lesson | You learn | Exercise |
 |---|---|---|
 | [20. CPU and GPU](lessons/20_cpu_and_gpu.md) | Why a graphics card is fast, and when it is not | `safety_box.py` |
+| [21. From a picture to 3D](lessons/21_from_a_picture_to_3d.md) | All pixels become points, and a low box the lidar misses | `low_things.py` |
 
-**Extra: [fix the bug](lessons/fix_the_bug.md).** Fifteen small broken programs. Can you repair them all?
+**Extra: [fix the bug](lessons/fix_the_bug.md).** Sixteen small broken programs. Can you repair them all?
 
 ## How to use a lesson page
 
