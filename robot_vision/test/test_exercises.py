@@ -1,8 +1,8 @@
-"""Automatic checks for the exercises of lessons 20 and 21. You don't need to change this file.
+"""Automatic checks for the exercises of lessons 20 to 22. You don't need to change this file.
 
 An exercise is skipped until its file exists. Check it with:
 
-    python3 -m pytest -k safety_box         (or low_things)
+    python3 -m pytest -k safety_box         (or low_things, or find_jump)
 
 They need no GPU.
 """
@@ -114,3 +114,44 @@ def test_low_things_nearest():
 def test_low_things_accident():
     """Three wrong points are not a thing."""
     assert get_function('low_things', 'low_things')(rows(*[(2, 0, 0.2)] * 3)) is None
+
+
+def two_pictures(jump):
+    """Make a left picture with a pattern, and a right one where everything is farther to the left."""
+    left = np.random.default_rng(7).integers(0, 256, (60, 120)).astype(np.float32)
+    return left, np.roll(left, -jump, axis=1)
+
+
+def test_find_jump_distance():
+    """Focal length 227 pixels, and 0.12 m between the eyes."""
+    distance = get_function('find_jump', 'distance')
+    assert distance(10) == pytest.approx(2.724, abs=0.001), 'focal length * distance of the eyes / jump, in meters'
+    assert distance(20) == pytest.approx(1.362, abs=0.001), 'twice the jump is half the distance'
+
+
+@pytest.mark.parametrize('jump', [1, 3, 12, 30])
+def test_find_jump_found(jump):
+    """The piece of the left picture is somewhere in the right picture."""
+    left, right = two_pictures(jump)
+    assert get_function('find_jump', 'find_jump')(left, right, 30, 60) == jump
+
+
+def test_find_jump_noise():
+    """Two real cameras never see exactly the same color."""
+    left, right = two_pictures(9)
+    right = right + np.random.default_rng(3).normal(5, 4, right.shape)
+    found = get_function('find_jump', 'find_jump')(left, right, 30, 60)
+    assert found == 9, 'the best piece is the one with the smallest difference. It is never exactly 0'
+
+
+def test_find_jump_plain():
+    """A plain wall: every piece looks the same, so there is no answer."""
+    plain = np.full((60, 120), 128, dtype=np.float32)
+    assert get_function('find_jump', 'find_jump')(plain, plain, 30, 60) is None
+
+
+def test_find_jump_edge():
+    """Near the left edge, only a few jumps fit into the right picture."""
+    left, right = two_pictures(2)
+    found = get_function('find_jump', 'find_jump')(left, right, 30, 10)
+    assert found == 2, 'never look outside of the right picture: a negative column counts from the other end'

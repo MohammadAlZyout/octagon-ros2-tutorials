@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- The Octagon of part 2, and two more cameras: a left eye and a right eye, 12 cm apart. -->
+<robot name="octagon" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find octagon_sim)/urdf/octagon.urdf.xacro"/>
+
+  <xacro:macro name="eye" params="name side">
+    <link name="${name}_eye">
+      <visual><origin rpy="0 ${pi / 2} 0"/><geometry><cylinder radius="0.018" length="0.012"/></geometry><material name="orange"/></visual>
+    </link>
+    <!-- Both eyes look in the same direction as the depth camera: 15 degrees down -->
+    <joint name="${name}_eye_joint" type="fixed">
+      <parent link="camera_link"/><child link="${name}_eye"/>
+      <origin xyz="0 ${side * 0.06} 0"/>
+    </joint>
+    <gazebo reference="${name}_eye">
+      <sensor name="${name}_eye" type="camera">
+        <topic>${name}/image</topic>
+        <gz_frame_id>${name}_eye</gz_frame_id>
+        <always_on>true</always_on>
+        <update_rate>5</update_rate>
+        <camera>
+          <horizontal_fov>1.5</horizontal_fov>
+          <image><width>424</width><height>240</height><format>R8G8B8</format></image>
+          <clip><near>0.05</near><far>30</far></clip>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:eye name="left" side="1"/>
+  <xacro:eye name="right" side="-1"/>
+</robot>

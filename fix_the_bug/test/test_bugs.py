@@ -34,6 +34,7 @@ BROKEN = {
     'bug_17': '259be9fbd3669ff3',
     'bug_18': '4ea13902045b403f',
     'bug_19': '2990590b208f3b68',
+    'bug_20': 'e08981e89453e7bb',
 }
 
 
@@ -178,3 +179,10 @@ def test_bug_19():
     assert height_of(233.5, 2.0) == pytest.approx(-1)
     assert height_of(6.5, 2.0) == pytest.approx(1)
     assert height_of(120, 5.0) == pytest.approx(0)
+
+
+def test_bug_20():
+    """All lengths in meters."""
+    distance = load('bug_20').distance
+    assert distance(10) == pytest.approx(2.724)
+    assert distance(20) == pytest.approx(1.362)
