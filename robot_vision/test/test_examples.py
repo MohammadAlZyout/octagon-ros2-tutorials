@@ -1,7 +1,8 @@
-"""Checks that the finished example of lesson 21 works."""
+"""Checks that the finished examples of lessons 21 and 22 work."""
 import numpy as np
 import pytest
 from robot_vision.depth_to_cloud import focal_length, to_cloud
+from robot_vision.two_eyes import all_jumps, to_depth
 
 
 def test_focal_length():
@@ -16,3 +17,20 @@ def test_to_cloud():
     cloud = to_cloud(depth, 227)
     assert cloud.shape == (3, 1)
     assert cloud[:, 0] == pytest.approx((2.27, -1.0, 1.0), abs=0.001)
+
+
+def test_all_jumps():
+    """The right eye sees everything 7 pixels farther to the left. The plain part has no answer."""
+    left = np.random.default_rng(1).uniform(0, 255, (60, 120)).astype(np.float32)
+    left[:20] = 128
+    right = np.roll(left, -7, axis=1)
+    jumps = all_jumps(left, right)
+    assert (jumps[30:50, 60:110] == 7).all()
+    assert (jumps[5:15, 60:110] == 0).all()
+
+
+def test_to_depth():
+    """A jump of 10 pixels is 2.72 m. No jump is no answer."""
+    depth = to_depth(np.array([[10, 0]], dtype=np.float32), 227)
+    assert depth[0, 0] == pytest.approx(2.724)
+    assert depth[0, 1] == np.inf
