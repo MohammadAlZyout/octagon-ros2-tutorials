@@ -153,7 +153,7 @@ In a third terminal, drive the circle of lesson 23:
 ros2 topic pub -r 10 /cmd_vel geometry_msgs/msg/Twist "{linear: {x: 0.25}, angular: {z: 0.13}}"
 ```
 
-**You should see** two pictures in RViz. One is from the camera. The other one comes only from the network: the node `dream` gets the place of the robot, and no picture. Now stop, and drive somewhere else, far away from the circle. The dream gets bad.
+**You should see** two pictures in RViz. *The camera* is the real view. *What the network thinks* comes only from the network: the node `dream` gets the place of the robot, and no picture. Now stop, and drive somewhere else, far away from the circle. The dream gets bad.
 The network knows only what the photos showed.
 
 ## With a graphics card
