@@ -36,6 +36,7 @@ BROKEN = {
     'bug_19': '2990590b208f3b68',
     'bug_20': 'e08981e89453e7bb',
     'bug_21': 'd1fc1fe934ea3362',
+    'bug_22': '861980efce008e7a',
 }
 
 
@@ -194,3 +195,14 @@ def test_bug_21():
     is_sure = load('bug_21').is_sure
     assert is_sure(40, 210)
     assert not is_sure(180, 185)
+
+
+@pytest.mark.parametrize('price', [0.5, 5.0])
+def test_bug_22(price):
+    """Too low must go up, too high must go down. After some receipts, one pen costs 2 dollars."""
+    learn = load('bug_22').learn
+    assert abs(learn(price, 1, 2) - 2) < abs(price - 2), 'after one receipt, the price must be nearer to 2'
+    for _ in range(20):
+        for receipt in ((1, 2), (3, 6), (2, 4)):
+            price = learn(price, *receipt)
+    assert price == pytest.approx(2, abs=0.01)

@@ -1,7 +1,7 @@
 """Prints the score of each exercise, and shows it on the GitHub page of the test run."""
 import os
 
-EXERCISES = ['safety_box', 'low_things', 'find_jump', 'two_rays']
+EXERCISES = ['safety_box', 'low_things', 'find_jump', 'two_rays', 'ray_color']
 
 
 def pytest_terminal_summary(terminalreporter):

@@ -1,8 +1,8 @@
-"""Automatic checks for the exercises of lessons 20 to 23. You don't need to change this file.
+"""Automatic checks for the exercises of lessons 20 to 24. You don't need to change this file.
 
 An exercise is skipped until its file exists. Check it with:
 
-    python3 -m pytest -k safety_box         (or low_things, find_jump, two_rays)
+    python3 -m pytest -k safety_box         (or low_things, find_jump, two_rays, ray_color)
 
 They need no GPU.
 """
@@ -205,3 +205,60 @@ def test_two_rays_small_angle():
 def test_two_rays_behind():
     """These lines meet behind the cameras. No camera sees behind itself."""
     assert two_rays((0, 0, 1), (-1, -1, 0), (2, 0, 1), (1, -1, 0)) is None
+
+
+RED, GREEN, BLUE = (1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)
+
+
+def ray_color(density, colors, length=0.1):
+    """Ask your function."""
+    answer = get_function('ray_color', 'ray_color')(np.array(density, dtype=float), np.array(colors, dtype=float), length)
+    assert answer is not None and len(answer) == 2, 'return two things: the color, and the light that is left'
+    return answer
+
+
+def test_ray_color_air():
+    """Only air: nothing to see, and all the light is left."""
+    color, left = ray_color([0, 0, 0], [RED, GREEN, BLUE])
+    assert color == pytest.approx((0, 0, 0))
+    assert left == pytest.approx(1)
+
+
+@pytest.mark.parametrize('place', [0, 1, 2])
+def test_ray_color_wall(place):
+    """Air, and one thick wall. We see the color of the wall."""
+    density = [0, 0, 0]
+    density[place] = 500
+    color, left = ray_color(density, [RED, GREEN, BLUE])
+    assert color == pytest.approx((RED, GREEN, BLUE)[place], abs=0.001)
+    assert left == pytest.approx(0, abs=0.001)
+
+
+def test_ray_color_behind():
+    """Two walls: the first one hides the second one."""
+    color, _ = ray_color([0, 500, 500], [RED, GREEN, BLUE])
+    assert color == pytest.approx(GREEN, abs=0.001), 'the first wall must hide the second one'
+
+
+def test_ray_color_fog():
+    """The example of the lesson: every piece takes half of the light that is still there."""
+    half = np.log(2) / 0.1
+    color, left = ray_color([half, half], [RED, GREEN])
+    assert color == pytest.approx((0.5, 0.25, 0), abs=0.001)
+    assert left == pytest.approx(0.25, abs=0.001)
+
+
+def test_ray_color_length():
+    """One long piece is the same as two short pieces."""
+    long, left_long = ray_color([3], [BLUE], 0.4)
+    short, left_short = ray_color([3, 3], [BLUE, BLUE], 0.2)
+    assert long == pytest.approx((0, 0, 1 - np.exp(-1.2)), abs=0.001)
+    assert long == pytest.approx(short, abs=0.001)
+    assert left_long == pytest.approx(left_short, abs=0.001)
+
+
+def test_ray_color_nothing_lost():
+    """In a white world, all shares together and the rest of the light are 1."""
+    density = np.random.default_rng(4).uniform(0, 8, 30)
+    color, left = ray_color(density, np.ones((30, 3)))
+    assert color + left == pytest.approx((1, 1, 1), abs=0.001)

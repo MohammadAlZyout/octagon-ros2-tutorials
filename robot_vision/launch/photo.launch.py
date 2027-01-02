@@ -28,6 +28,8 @@ def generate_launch_description():
         DeclareLaunchArgument('headless', default_value='false', choices=['true', 'false'],
                               description='true = no Gazebo window'),
         DeclareLaunchArgument('view', default_value='true', choices=['true', 'false'], description='false = no RViz'),
+        DeclareLaunchArgument('show', default_value='photo', choices=['photo', 'dream'],
+                              description='dream = the view of lesson 24'),
         # Tells Gazebo where to find the shape of the robot
         AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.dirname(octagon)),
         # 1. Gazebo, with the garden
@@ -46,6 +48,6 @@ def generate_launch_description():
         Node(package='octagon_sim', executable='watchdog'),
         # 6. RViz with the newest photo with its special points, and our cloud
         Node(package='rviz2', executable='rviz2', parameters=[sim_time],
-             arguments=['-d', os.path.join(here, 'config', 'photo.rviz')],
+             arguments=['-d', [os.path.join(here, 'config', ''), LaunchConfiguration('show'), '.rviz']],
              condition=IfCondition(LaunchConfiguration('view'))),
     ])

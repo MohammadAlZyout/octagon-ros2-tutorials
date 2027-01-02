@@ -1,4 +1,4 @@
-"""Checks that the finished examples of lessons 21 to 23 work."""
+"""Checks that the finished examples of lessons 21 to 24 work."""
 import numpy as np
 import pytest
 from robot_vision.depth_to_cloud import focal_length, to_cloud
@@ -50,3 +50,44 @@ def test_photo_points():
     turn, fits = camera_turn(*pixels, lens)
     assert turn == pytest.approx(7.5, abs=0.1)
     assert fits.mean() > 0.95
+
+
+def test_network():
+    """A tiny network learns a curve: y = x * x."""
+    from robot_vision.network import Network, waves
+    x = np.linspace(-1, 1, 100, dtype=np.float32)[:, None]
+    inputs = waves(np, x, 2)
+    assert inputs.shape == (100, 5)
+    network = Network(np, [5, 32, 1])
+    for _ in range(500):
+        network.learn(2 * (network.ask(inputs) - x * x) / len(x), 0.01)
+    assert abs(network.ask(inputs) - x * x).max() < 0.05
+
+
+def test_nerf_slopes():
+    """Change one answer of the network a little. Does the color change as much as the slopes say?"""
+    pytest.importorskip('cv2')
+    from robot_vision import nerf
+    if not nerf.CPU:
+        pytest.skip('this check runs on the CPU')
+
+    class Fixed:
+        """Has the same answers for every place."""
+
+        tables = [np.zeros((51, 1))]
+        answers = np.random.default_rng(5).normal(0, 1, (2 * nerf.PIECES, 4))
+
+        def ask(self, numbers):
+            return self.answers
+
+    network, rays = Fixed(), np.array([[0, 1, 0], [1, 0, 0]], dtype=np.float32)
+    goal = np.array([[0.2, 0.5, 0.9], [0.7, 0.1, 0.4]])
+    seen, details = nerf.look(network, np.zeros((2, 3), dtype=np.float32), rays)
+    found = nerf.slopes(2 * (seen - goal), details)
+    for place in ((0, 0), (3, 3), (40, 3), (50, 1), (60, 3)):
+        mistakes = []
+        for change in (0.001, -0.001):
+            network.answers[place] += change
+            mistakes.append(((nerf.look(network, np.zeros((2, 3)), rays)[0] - goal)**2).sum())
+            network.answers[place] -= change
+        assert found[place] == pytest.approx((mistakes[0] - mistakes[1]) / 0.002, rel=0.01, abs=1e-6)
