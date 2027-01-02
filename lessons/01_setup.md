@@ -17,6 +17,7 @@ and Secure Boot on. Its disk was laid out like a Windows disk, but held no real 
    If you skip this, Windows may ask for a recovery key and lock you out. On a work or school computer, ask the owner first.
 2. **Turn off fast startup.** Press Win + R and run `powercfg.cpl`. Click *Choose what the power buttons do*, then *Change settings
    that are currently unavailable*, untick *Turn on fast startup*, and save.
+   There is no *Turn on fast startup* in the list? Then your computer does not use it, and you can go on.
 3. **Make free space.** Right-click the Start button and open *Disk Management*. Right-click `C:` and choose *Shrink Volume*. Enter the
    size in MB: `102400` gives 100 GB, enough for this course. Leave the new space "Unallocated".
 
