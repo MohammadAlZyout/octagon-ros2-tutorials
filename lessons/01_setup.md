@@ -10,7 +10,8 @@ and Secure Boot on. Its disk was laid out like a Windows disk, but held no real 
 ## 1. Prepare Windows
 
 1. **Turn off disk encryption.** Go to Settings > Privacy & security > Device encryption, save your recovery key, then switch it off, and wait until it finishes.
-   No such page? Not every computer has it. Press the Windows key, type *BitLocker*, and open *Manage BitLocker*. Is it on for `C:`? Save the recovery key, then choose *Turn off BitLocker*.
+   No such page? Then type *device encryption* or *BitLocker* into the search field of the Settings, and open *BitLocker Drive Encryption*. Does it say *BitLocker on* for `C:`? Click *Back up your recovery key*, then *Turn off BitLocker*, and wait until it finishes.
+   Does it say *managed by your system administrator*? Then the computer belongs to a school or a company. Stop here, and use another computer, or ask the owner first.
    You find neither, or you are not sure? Right-click the Start button, open *Terminal (Admin)*, and run `manage-bde -status C:`. If it says *Fully Decrypted*, there is no encryption, and you can go on.
    If you skip this, Windows may ask for a recovery key and lock you out. On a work or school computer, ask the owner first.
 2. **Turn off fast startup.** Press Win + R and run `powercfg.cpl`. Click *Choose what the power buttons do*, then *Change settings
